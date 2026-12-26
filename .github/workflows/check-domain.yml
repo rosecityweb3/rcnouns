@@ -1,0 +1,34 @@
+name: RC Nouns custom domain checks
+on:
+  push:
+    branches: [rcnouns-domain-check]
+  workflow_dispatch:
+permissions:
+  pages: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify GitHub Pages domain and certificate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,build_type,cname,https_enforced,https_certificate:{state:.https_certificate.state,domains:.https_certificate.domains}}' || echo "Pages metadata unavailable"
+      - name: Check public DNS and HTTPS
+        shell: bash
+        run: |
+          echo "Root DNS"
+          dig +short rcnouns.com A
+          echo "WWW DNS"
+          dig +short www.rcnouns.com CNAME
+          for host in rcnouns.com www.rcnouns.com; do
+            echo "Checking $host"
+            curl -sSI --max-time 10 "http://$host/" | grep -Ei '^HTTP|^Location:' || true
+            curl -sSI --max-time 10 "https://$host/" | grep -Ei '^HTTP|^Location:' || true
+          done
+          for path in '' 'contest.html' 'calendar.html' 'submit.html' 'nexus-overdrive.mp4'; do
+            curl -fsSI --max-time 12 --proto '=https' --location --max-redirs 3 "https://rcnouns.com/$path" -o /dev/null -w '%{response_code} %{url_effective}\n' || true
+          done
+          curl --max-time 12 --proto '=https' -fsSL https://rcnouns.com/ | grep -Fq 'RC Nouns Onchain donations' && echo "RC Nouns homepage confirmed" || echo "Homepage not yet confirmed"
+          curl --max-time 12 --proto '=https' -fsSL https://www.rcnouns.com/ | grep -Fq 'RC Nouns Onchain donations' && echo "RC Nouns www confirmed" || echo "WWW not yet confirmed"
