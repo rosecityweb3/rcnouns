@@ -14,11 +14,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for i in 1 2 3; do
-            result=$(gh api "repos/$GITHUB_REPOSITORY/pages/health" --jq '{apex:(.domain | {host,dns_resolves,is_valid,reason,is_pointed_to_github_pages_ip,is_https_eligible}),www:(.alt_domain | {host,dns_resolves,is_valid,reason,is_https_eligible})}') || break
-            if [[ -n "$result" ]]; then echo "$result"; break; fi
-            sleep 6
-          done
           gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,build_type,cname,https_enforced,https_certificate:{state:.https_certificate.state,domains:.https_certificate.domains}}' || echo "Pages metadata unavailable"
       - name: Check public DNS and HTTPS
         shell: bash
@@ -27,7 +22,7 @@ jobs:
           dig +short rcnouns.com A
           echo "WWW DNS"
           dig +short www.rcnouns.com CNAME
-          for path in '' 'contest.html' 'nexus-overdrive.mp4'; do
+          for path in '' 'contest.html' 'nexus-overdrive.mp4' 'giddy-creates.mp4' 'forevers.mp4' 'hall-of-fame.mp4' 'RC-Nouns-Noggles.zip'; do
             curl -sSI --max-time 10 "http://rcnouns.com/$path" -o /dev/null -w '%{response_code} %{url_effective}\n' || true
           done
           for host in rcnouns.com www.rcnouns.com; do
@@ -38,8 +33,12 @@ jobs:
           for path in '' 'contest.html' 'calendar.html' 'submit.html' 'nexus-overdrive.mp4'; do
             curl -fsSI --max-time 12 --proto '=https' --location --max-redirs 3 "https://rcnouns.com/$path" -o /dev/null -w '%{response_code} %{url_effective}\n' || true
           done
-          curl --max-time 12 --proto '=https' -fsSL https://rcnouns.com/ | grep -Fq 'RC Nouns Onchain donations' && echo "RC Nouns homepage confirmed" || echo "Homepage not yet confirmed"
+          curl --max-time 12 --proto '=https' -fsSL https://rcnouns.com/ | grep -F 'RC Nouns Onchain donations' >/dev/null && echo "RC Nouns homepage confirmed" || echo "Homepage not yet confirmed"
           curl --max-time 12 --proto '=https' -fsSL https://www.rcnouns.com/ | grep -Fq 'RC Nouns Onchain donations' && echo "RC Nouns www confirmed" || echo "WWW not yet confirmed"
+  https:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
       - name: Wait briefly for the custom certificate and validate both domains
         run: |
           for attempt in {1..7}; do
