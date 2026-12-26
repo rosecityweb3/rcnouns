@@ -1,16 +1,17 @@
 name: Portland arts calendar and Pages
 on:
+  push:
+    branches: [main, rcnouns-2027-release]
   workflow_dispatch:
   schedule:
     - cron: '41 14 * * *'
 permissions:
   contents: read
 concurrency:
-  group: rcnouns-pages
+  group: rcnouns-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && vars.RC_PAGES_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -18,12 +19,18 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B tools/test_calendar.py
-      - run: python3 -B tools/import_events.py
+      - name: Refresh Portland sources
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 -B tools/import_events.py
       - run: python3 -B tools/build_pages.py
+      - name: Verify vault on Ethereum and Base
+        run: python3 -B tools/check_vault.py
       - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
           path: _site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
