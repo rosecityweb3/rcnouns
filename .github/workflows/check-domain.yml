@@ -30,11 +30,11 @@ jobs:
             curl -sSI --max-time 10 "http://$host/" | grep -Ei '^HTTP|^Location:' || true
             curl -sSI --max-time 10 "https://$host/" | grep -Ei '^HTTP|^Location:' || true
           done
-          for path in '' 'contest.html' 'calendar.html' 'submit.html' 'nexus-overdrive.mp4'; do
+          for path in '' 'contest.html' 'calendar.html' 'submit.html' 'nexus-overdrive.mp4' 'forevers.mp4' 'giddy-creates.mp4' 'hall-of-fame.mp4' 'RC-Nouns-Noggles.zip'; do
             curl -fsSI --max-time 12 --proto '=https' --location --max-redirs 3 "https://rcnouns.com/$path" -o /dev/null -w '%{response_code} %{url_effective}\n' || true
           done
           curl --max-time 12 --proto '=https' -fsSL https://rcnouns.com/ | grep -F 'RC Nouns Onchain donations' >/dev/null && echo "RC Nouns homepage confirmed" || echo "Homepage not yet confirmed"
-          curl --max-time 12 --proto '=https' -fsSL https://www.rcnouns.com/ | grep -Fq 'RC Nouns Onchain donations' && echo "RC Nouns www confirmed" || echo "WWW not yet confirmed"
+          curl --max-time 12 --proto '=https' -fsSL https://www.rcnouns.com/ | grep -F 'RC Nouns Onchain donations' >/dev/null && echo "RC Nouns www confirmed" || echo "WWW not yet confirmed"
   https:
     runs-on: ubuntu-latest
     timeout-minutes: 6
