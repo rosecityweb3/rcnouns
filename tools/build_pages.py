@@ -17,5 +17,7 @@ def build(root=ROOT):
    if not isinstance(json.loads(data),list):raise ValueError('Calendar must be a list')
   if expected and hashlib.sha256(data).hexdigest()!=expected:raise ValueError('Video mismatch: '+file)
   (out/file).write_bytes(data)
+ from reel import publish
+ publish(root,out)
  print('Release built and video digests checked.',len(list(out.iterdir())),'public files.')
 if __name__=='__main__':build()
