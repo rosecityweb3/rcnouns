@@ -1,0 +1,82 @@
+/* Keep the film and homepage in separate visual states, including the last frame. */
+#cinema{visibility:hidden;background-color:#080510;transition:none}
+.hero.show-film #cinema{visibility:visible;opacity:1}
+.hero.show-film .wall{visibility:hidden}
+.hero:not(.show-film) .intro>*{transition:none}
+@media(prefers-reduced-motion:no-preference){
+ .hero:not(.show-film) .intro{animation:returnFromFilm .42s ease-out}
+ @keyframes returnFromFilm{from{transform:translateY(5px);opacity:.3}to{transform:none;opacity:1}}
+}
+.hero .film-controls button{min-height:46px;min-width:46px;background-color:#0e071b}
+.hero .film-controls #sound.silent{color:#22102b;text-shadow:none;background:#ffcd89;border-color:#ffe9cb}
+.hero .film-controls #sound.silent:hover{background:#ffe2b9}
+.hero .intro .eyebrow,.story-copy .eyebrow,.pictureTitle .eyebrow,.tribute .eyebrow,.support .eyebrow{color:#ffb07d;font-weight:700}
+.story-copy .eyebrow{width:fit-content;background:#180e22;padding:.21em .45em;margin-left:-.45em}
+.tribute figure .gifSocial{color:#35192b;margin:.55rem 0 .15rem;display:flex;justify-content:center;align-items:center;gap:.55rem;flex-wrap:wrap}
+.tribute figure .gifSocial a{color:#8b320b;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.tribute figure .gifSocial a:is(:hover,:focus-visible){color:#281339}
+#loopToggle{min-height:44px}
+.episodeWords [data-sound]{margin:.7rem 0 0}
+.contactStrip{background:#110b20;border-top:1px solid #c998ff44}
+.contactStrip .wrap{display:flex;justify-content:space-between;gap:1.2rem 2.5rem;align-items:center;padding-block:clamp(2rem,4vw,4rem);flex-wrap:wrap}
+.contactStrip h2{font-size:clamp(2.5rem,4vw,4.4rem)}
+.contactStrip h2 em{color:#ff9d69}
+.contactStrip p{font-size:1.04rem;margin-top:.65rem;max-width:32em}
+.reach{display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 clamp(1rem,2vw,2.5rem)}
+.reach a,.artistBoardLink{display:inline-flex;min-height:48px;align-items:center;gap:.55em;color:var(--gold);font-weight:700;text-decoration:underline;text-decoration-color:#fd9357;text-underline-offset:.32em}
+.reach a:hover,.artistBoardLink:hover{color:white}
+.events .artistBoardLink{margin-bottom:.8rem}
+@media(min-width:1041px){
+ .topbar .top-support{white-space:nowrap}
+ .topbar .identity{flex:0 1 auto;min-width:0}
+ .topbar .identity img{flex:none}
+ .topbar video.orbit{min-width:0}
+ .topbar .topTools,.topbar nav{flex:none}
+}
+@media(min-width:1041px) and (max-width:1780px){
+ .topbar .soundText{display:none}
+ .topbar nav{gap:1.15vw}
+ .topbar nav a{font-size:clamp(.82rem,1.07vw,1rem)}
+ .topbar video.orbit{width:13vw}
+ .topbar .topTools{gap:.7rem}
+}
+@media(min-width:1041px) and (max-width:1300px){
+ .topbar nav{gap:.88vw}
+ .topbar nav a{font-size:clamp(.78rem,1.15vw,.86rem)}
+ .topbar .identity img{width:79px}
+ .topbar video.orbit{width:11vw}
+ .topbar .top-support span{display:none}
+ .topbar .top-support{padding:.72rem}
+}
+@media(min-width:1781px){
+ .topbar nav{gap:min(1.04vw,20px)}
+ .topbar video.orbit{width:clamp(238px,17vw,290px)}
+ .topbar nav a{font-size:1rem}
+}
+@media(max-width:1040px){
+ .topbar .menu{width:50px;min-width:50px;height:50px;display:grid;place-content:center}
+ .topbar .menu span{width:25px;height:2.5px;border-radius:2px}
+ .topbar .menu:focus-visible,.topbar .menu[aria-expanded=true]{background:#342041;border-radius:.65rem;outline-offset:0}
+ .topbar nav.open{overflow:auto;max-height:calc(100dvh - 86px);overscroll-behavior:contain;z-index:9}
+ .topbar nav.open a{min-height:48px;display:flex;align-items:center;padding-block:.68rem}
+ .topbar .topTools{flex:none}
+ .topbar .identity{min-width:0;flex:1;overflow:hidden}
+ .topbar .identity img{flex:none}
+ .topbar video.orbit{min-width:0}
+ .topbar #musicToggle,.topbar .top-support{min-width:44px;min-height:44px}
+}
+@media(max-width:760px){
+ .hero.show-film .stage-controls{top:1.1rem;bottom:auto;left:0;right:0;display:flex;justify-content:center}
+ .hero.show-film #playMovie{bottom:2rem;left:50%;transform:translateX(-50%);height:48px;min-width:155px}
+ .hero .film-controls{gap:.5rem}
+ .hero .stage-controls button{min-height:44px;min-width:44px}
+ .topbar .topTools{gap:.35rem}
+ .topbar .menu{width:48px;min-width:48px;height:48px}
+ .contactStrip .reach{flex-direction:column}
+}
+@media(max-width:370px){
+ .hero .film-controls{gap:.28rem}
+ .hero .film-controls button{font-size:.81rem;gap:.25rem;padding-inline:.5rem}
+ .topbar .topTools{gap:2px}
+ .topbar video.orbit{width:calc(96vw - 210px)}
+}

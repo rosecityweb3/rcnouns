@@ -6,7 +6,18 @@
   const tracks = all('.storyvideo');
   let wanted = false, choice = false, transitioning = false, fadeId = 0;
   const icon = (el,name) => one('use',el)?.setAttribute('href','#'+name);
+  let trailerAudible = null;
   function musicState() {
+    if (trailerAudible !== null) {
+      const label = trailerAudible ? 'Mute trailer' : 'Turn on trailer sound';
+      toggle.title = label;
+      toggle.setAttribute('aria-label',label);
+      toggle.setAttribute('aria-pressed',String(trailerAudible));
+      toggle.classList.toggle('playing',trailerAudible);
+      toggle.classList.remove('waiting');
+      one('.soundText',toggle).textContent = trailerAudible ? 'Mute trailer' : 'Sound on';
+      return;
+    }
     const playing = !music.paused;
     const label = (playing ? 'Pause' : 'Play')+' Saxo Bap';
     toggle.title = label;
@@ -44,7 +55,9 @@
   ['playing','pause','error'].forEach(evt=>music.addEventListener(evt,musicState));
   window.rcTheme={
     beforeIntro() {transitioning=true;hold()},
+    trailerSound(enabled) {trailerAudible = enabled;musicState()},
     afterIntro(allow) {
+      trailerAudible = null;
       transitioning=false;
       if(!choice) wanted=allow;
       musicState();
@@ -52,6 +65,7 @@
     }
   };
   toggle.addEventListener('click',()=>{
+    if (trailerAudible !== null) {one('#sound').click();return}
     choice=true;
     wanted=music.paused;
     if(!wanted){hold();return}
@@ -63,6 +77,22 @@
   tracks.forEach(v=>{
     const btn=one('[data-play="'+v.id+'"]');
     const title=one('span',btn).textContent;
+    const audioButton=one('[data-sound="'+v.id+'"]');
+    if (audioButton) {
+      const audioLabel=()=>{
+        const silent=v.muted || !v.volume;
+        one('span',audioButton).textContent=silent ? 'Turn sound on' : 'Mute trailer';
+        icon(audioButton,silent?'muted':'speaker');
+      };
+      audioButton.addEventListener('click',()=>{
+        v.muted=!(v.muted || !v.volume);
+        if (!v.muted && !v.volume) {try {v.volume=.5} catch {}}
+        if (!v.muted && v.paused) btn.click();
+        audioLabel();
+      });
+      v.addEventListener('volumechange',audioLabel);
+      audioLabel();
+    }
     const update=()=>{
       one('span',btn).textContent = v.ended ? 'Play again' : v.paused ? (v.currentTime ? 'Resume' : title) : 'Pause';
       icon(btn, v.ended?'replay':v.paused?'play':'pause');

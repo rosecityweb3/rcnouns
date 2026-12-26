@@ -1,0 +1,154 @@
+{
+  "Gnars DAO": {
+    "checked": "2026-12-26T23:56:44+00:00",
+    "items": [
+      {
+        "source": "POIDH",
+        "title": "The Museum of Things We Didn't Fix in 2026 🔧",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1635",
+        "medium": "Photography",
+        "deadline": "2026-12-31T18:00:00Z",
+        "reward": "0.0010 ETH"
+      },
+      {
+        "source": "POIDH",
+        "title": "Tell an AI what it smells like 👃",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1629",
+        "medium": "Photography",
+        "deadline": "2026-12-30T23:59:00Z",
+        "reward": "0.0025 ETH"
+      },
+      {
+        "source": "POIDH",
+        "title": "The window you looked out of most in 2026 🪟",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1625",
+        "medium": "Photography",
+        "deadline": "2026-12-31T23:59:00Z",
+        "reward": "0.0015 ETH"
+      },
+      {
+        "source": "POIDH",
+        "title": "Design best Xmas gift box for Gifted Stock",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1621",
+        "medium": "Design",
+        "deadline": "2026-12-31T23:59:00Z",
+        "reward": "0.0236 ETH"
+      }
+    ]
+  },
+  "POIDH": {
+    "checked": "2026-12-26T23:56:44+00:00",
+    "items": [
+      {
+        "source": "POIDH",
+        "title": "The Museum of Things We Didn't Fix in 2026 🔧",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1635",
+        "medium": "Photography",
+        "deadline": "2026-12-31T18:00:00Z",
+        "reward": "0.001 ETH"
+      },
+      {
+        "source": "POIDH",
+        "title": "Tell an AI what it smells like 👃",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1629",
+        "medium": "Photography",
+        "deadline": "2026-12-30T23:59:00Z",
+        "reward": "0.0025 ETH"
+      },
+      {
+        "source": "POIDH",
+        "title": "Best Poidh Meme December 📷",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1587",
+        "medium": "Design",
+        "deadline": "",
+        "date": "2026-12-30",
+        "reward": "0.001 ETH"
+      },
+      {
+        "source": "POIDH",
+        "title": "Draw the map of your internet 🗺️",
+        "kind": "bounty",
+        "url": "https://poidh.xyz/base/bounty/1609",
+        "medium": "Visual art",
+        "deadline": "2026-12-30T23:59:00Z",
+        "reward": "0.0015 ETH"
+      }
+    ]
+  },
+  "RACC": {
+    "checked": "2026-12-26T23:56:44+00:00",
+    "items": [
+      {
+        "source": "RACC",
+        "title": "Jackson Park Mosaic Project, Medford Oregon",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/jackson-park-mosaic-project-medford-oregon/",
+        "medium": "Ceramics",
+        "date": "2027-01-15"
+      },
+      {
+        "source": "RACC",
+        "title": "Hidden Creek Community Center in Hillsboro – Black History Month Pop-Up Display",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/hidden-creek-community-center-in-hillsboro-black-history-month-pop-up-display/",
+        "medium": "Visual Art",
+        "date": "2027-01-12"
+      },
+      {
+        "source": "RACC",
+        "title": "Apply to The Hatchery 2027",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/apply-to-the-hatchery-2027/",
+        "medium": "Multi-Discipline",
+        "date": "2027-01-31"
+      },
+      {
+        "source": "RACC",
+        "title": "Art with Heart — Call for Portland Artists to Support Animal Rescue",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/art-with-heart-call-for-portland-artists-to-support-animal-rescue/",
+        "medium": "Open call",
+        "date": "2027-01-18"
+      },
+      {
+        "source": "RACC",
+        "title": "Open Call – Mt. Scott Community Center – Community Art Wall 2027 Exhibition",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/open-call-mt-scott-community-center-community-art-wall-2027-exhibition/",
+        "medium": "Multi-Discipline",
+        "date": "2027-01-03"
+      },
+      {
+        "source": "RACC",
+        "title": "Art Wanted for Idaho State University Life Science Comples",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/art-wanted-for-idaho-state-university-life-science-comples/",
+        "medium": "Ceramics",
+        "date": "2027-01-12"
+      },
+      {
+        "source": "RACC",
+        "title": "SEAF 2027 Call for Art — Visual Art, Store, Literary, Film, Interactive & Large Scale, Performance",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/seaf-2027-call-for-art-visual-art-store-literary-film-interactive-large-scale-performance/",
+        "medium": "Open call",
+        "date": "2027-03-01"
+      },
+      {
+        "source": "RACC",
+        "title": "Call to Artists: The Arts Center of Greater Corvallis ArtShop",
+        "kind": "call",
+        "url": "https://racc.org/resources/listings/call-to-artists-the-arts-center-of-greater-corvallis-artshop/",
+        "medium": "Ceramics",
+        "date": "2027-02-13"
+      }
+    ]
+  }
+}

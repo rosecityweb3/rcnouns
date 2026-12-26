@@ -64,8 +64,10 @@
   }
   function soundLabel() {
     const silent = movie.muted || movie.volume === 0;
-    buttonText(sound,silent ? 'Enable sound' : 'Mute',silent ? 'muted' : 'speaker');
+    buttonText(sound,silent ? 'Tap for sound' : 'Mute',silent ? 'muted' : 'speaker');
     sound.classList.toggle('silent',silent);
+    sound.setAttribute('aria-label',silent ? 'Turn on trailer sound' : 'Mute trailer');
+    if (active) window.rcTheme.trailerSound(!silent);
   }
   function setVolume(value) {
     try { movie.volume = value; } catch { /* Some phones use the device volume. */ }
@@ -115,6 +117,9 @@
         await movie.play();
       }
       if (!isCurrent()) return;
+      // A manual replay may have just scrolled back into view, before the observer ran.
+      const bounds=hero.getBoundingClientRect();
+      visible=bounds.bottom>0 && bounds.top<innerHeight;
       if (document.hidden || !visible || one('dialog[open]')) { finish(); return; }
       launched = true;
       setScene(true);
@@ -136,6 +141,7 @@
       if(!active && window.scrollY>8){
         window.scrollTo({top:0, behavior:reduced.matches?'instant':'smooth'});
       }
+      if (!active) quiet = false;
       playIntro(false);
     }
   });
@@ -143,6 +149,7 @@
     quiet = !(movie.muted || movie.volume === 0);
     if (!quiet && !movie.volume) setVolume(level);
     movie.muted = quiet;
+    if (!quiet && movie.paused) playIntro(false);
     soundLabel();
   });
   movie.addEventListener('volumechange',()=>{
