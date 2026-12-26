@@ -1,0 +1,37 @@
+name: Portland arts calendar and Pages
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 14 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: rcnouns-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.RC_PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B tools/test_calendar.py
+      - run: python3 -B tools/import_events.py
+      - run: python3 -B tools/build_pages.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

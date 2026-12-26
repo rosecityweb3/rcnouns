@@ -1,0 +1,58 @@
+.callGrid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5vw;padding:clamp(3rem,5vw,6rem) 0}
+.call h1{font-size:clamp(3.25rem,6.55vw,6.7rem);line-height:.94;letter-spacing:-.025em}
+.call h1 em,.call h2 em{color:#ffa068;font-size:1em;margin:0;font-style:italic}
+.call h2{font-size:clamp(3rem,5vw,5.2rem)}
+.lead p{max-width:35em;font-size:clamp(1.13rem,1.48vw,1.45rem);line-height:1.5}
+.lead .actions{margin:1.8rem 0 1rem;display:flex;flex-wrap:wrap}
+.lead small{display:block;font-size:.96rem;line-height:1.6;color:#e7e2f0}
+.fly{margin:0 auto;width:min(100%,450px);transform:rotate(1.8deg)}
+.fly .showart{border:4px solid #ffecda;box-shadow:9px 9px 0 #f97438,0 18px 45px #0e0018aa;overflow:hidden}
+.fly .showart img,.contest .showart img{height:auto!important;width:100%;display:block;transition:transform .3s}
+.fly figcaption{font-size:.96rem;margin-top:1.5rem;text-align:right}
+.fly a,.gifSocial a,.callLinks a{color:#ffbc86;text-decoration:underline;text-underline-offset:.28em}
+.directions{padding:clamp(3rem,5vw,5rem) 0;border-top:1px solid var(--line)}
+.directions ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;gap:4vw;margin:2.8rem 0 0;counter-reset:step}
+.directions li{counter-increment:step;display:flex;flex-direction:column;align-items:start}
+.directions h3{font-size:clamp(1.8rem,2.7vw,3rem);line-height:1.05}
+.directions h3:before{content:counter(step,decimal-leading-zero);display:block;color:#ffa068;font:1.06rem Mono,monospace;border-top:2px solid currentColor;width:2.6rem;padding:.6rem 0}
+.directions p,.scholarship p{margin:1rem 0 1.4rem;line-height:1.55;color:#ece9f3;font-size:1.1rem}
+.call .textlink{margin-top:auto}
+.scholarship{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:3rem;padding:clamp(1.6rem,4vw,4rem);background:linear-gradient(115deg,#512582ed,#251039db);border:1px solid #966bbb;border-radius:7px}
+.scholarship h2 em{color:#ffda90}.scholarship p{margin-top:0}
+.callLinks{display:flex;gap:1.6rem 3rem;flex-wrap:wrap;justify-content:center;margin:3.5rem 0 5rem;font-weight:700}
+.gifSocial{font-size:1rem;text-align:center;margin:.9rem 0;line-height:1.6}
+.alertContest{display:block;font:700 clamp(.9rem,1.45vw,1.1rem)/1.35 Body,sans-serif;text-align:center;background:#f8c88c;color:#1a1026;padding:.64em 1em}
+.alertContest:hover{background:#ffda90}
+@media(max-width:860px){.callGrid,.scholarship,.directions ol{grid-template-columns:1fr}.call h1{font-size:clamp(2.85rem,10.7vw,5rem)}.callGrid,.directions ol{gap:2.6rem}.scholarship{gap:1.35rem}.fly{width:min(94%,420px)}.lead .actions .button{flex-grow:1}.callLinks{flex-direction:column;align-items:center}.lead .eyebrow{font-size:clamp(.78rem,3.35vw,1rem)}.alertContest span{display:block}}
+.call [hidden]{display:none!important}.jump,.reel #controls{display:flex;gap:1rem 1.6rem;flex-wrap:wrap;align-items:baseline;margin:1.5rem 0}
+.jump a,.call p a,.back{color:#ffbc86;text-decoration:underline;text-underline-offset:.23em}
+.reel,.formGrid{display:grid;grid-template-columns:1fr 1.16fr;gap:clamp(2rem,5vw,6rem);align-items:center;margin:4rem 0}
+.reel{border-block:1px solid #67587a;padding-block:3rem;scroll-margin:100px}
+.reel h2{margin:1.5rem 0}.reel figure{margin:0;text-align:center}.reel img{margin:auto;max-height:65vh;max-width:100%;width:auto;object-fit:contain;border-radius:6px}.reel figcaption{margin:1rem auto;font-size:1.15rem;overflow-wrap:anywhere}
+#controls button{border:1px solid #ffa269;color:#ffe1b7;border-radius:4rem;padding:.65rem 1.25rem;font-weight:700}.call button:hover{border-color:white;color:white}
+.intake{padding:3rem 0 5rem}.intake .back{display:block;margin-bottom:2rem}.intake p,.reel p{max-width:43rem;margin:1.1rem 0 1.6rem;line-height:1.5}.formGrid{align-items:start;margin-top:2rem}
+.card{background:#171225ee;border:1px solid #635374;border-radius:1rem;padding:clamp(1.2rem,3vw,3rem);min-width:0;overflow-wrap:anywhere}
+.card h2{font-size:clamp(2rem,3.2vw,3.2rem);margin-bottom:.75rem}.card h2:not(:first-child){margin-top:2.5rem}.card h3{font-size:2rem}
+.card label,.card small{display:block;margin:1rem 0;font-size:1rem;line-height:1.45}.card label{font-weight:700}.card small{color:#c8bed7}
+.card input:not([type=checkbox]){font:400 1rem Body,sans-serif;display:block;margin:.45rem 0;padding:.9rem;width:100%;color:white;background:#090713;border:1px solid #807291;border-radius:.5rem}
+.card .permission{display:flex;align-items:flex-start;gap:1rem;margin:1.6rem 0;font-weight:400}.permission input{width:1.3rem;height:1.3rem;flex:none;accent-color:#ff8849}
+.card img{margin:1.25rem auto;max-width:100%;max-height:440px;object-fit:contain}.card button{margin:.5rem .6rem .5rem 0}
+#message,#state,.card strong{color:#ffbc86}#queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+@media(max-width:790px){.reel,.formGrid,#queue{grid-template-columns:1fr}.formGrid{margin-bottom:0}.intake{padding:2.25rem 0}.jump{gap:1.15rem}.reel{margin-block:2rem}.call .jump a{font-size:1rem}}
+
+#entryDraft{font:1rem/1.5 Body,sans-serif;background:#100e16;color:#fff;border:1px solid #76538a;display:block;width:100%;resize:vertical;margin-bottom:1.5rem;padding:1rem}
+.vaultBox{background:linear-gradient(120deg,#311a32,#130f23);padding:1.15rem;border:1px solid #ff975568;border-radius:16px;margin-bottom:1.25rem}
+.vaultLabel{font: .82rem Mono;letter-spacing:.11em;text-transform:uppercase;color:#ffc882}
+.vaultBox code{display:block;font:clamp(.83rem,1.2vw,1.12rem)/1.55 Mono;overflow-wrap:anywhere;user-select:all;margin:.6rem 0}
+.support .vaultBox p{font-size:.96rem;line-height:1.48;margin:0 0 .6rem;color:#f7ddcd}
+.vaultBox a{font-weight:bold;text-decoration:underline}
+#copyResult{margin-left:.5rem;font-size:.87rem}
+@media(min-width:1041px) and (max-width:1470px){.topbar nav{gap:1vw}.topbar nav a{font-size:clamp(.79rem,1.24vw,.97rem)}.topbar video.orbit{width:16vw}.topbar .soundText{display:none}}
+
+
+.vaultNetworks{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.18rem}
+.vaultNetworks a{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .65rem;border:1px solid #bfa3ee5c;background:#130d20aa;text-decoration:none;padding:.68rem .9rem;border-radius:12px}
+.vaultNetworks a:hover{border-color:#ffbb72}
+.vaultNetworks b{font-size:1.02rem}.vaultNetworks b:before{content:'';display:inline-block;width:10px;height:10px;background:#b497ff;transform:rotate(45deg);margin-right:.62rem}
+.vaultNetworks a+a b:before{border-radius:50%;background:#538aff}
+.vaultNetworks span{font:.85rem Mono;color:#ffcc9c}
