@@ -88,3 +88,31 @@
 .yesLinks{display:flex;align-items:center;gap:.8rem 1.4rem;flex-wrap:wrap;margin-top:1.15rem}
 .yesLinks a{min-height:44px;display:inline-flex;align-items:center}
 @media(min-width:1041px) and (max-width:1250px){.topbar{width:97%;gap:.52vw}.topbar nav{gap:.75vw}.topbar video.orbit{width:8vw}}
+
+/* The trailer keeps the play control during its intro. The note always opens tracks. */
+.rcMusic{display:flex;align-items:center;position:relative;flex:none;border:1px solid #a06ade7a;color:#ffce98;background:#170d23;border-radius:30px}
+.rcMusic #musicToggle,.rcMusic #trackList{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:inherit}
+.rcMusic #musicToggle{border-radius:30px 0 0 30px;padding-inline:9px}
+.rcMusic #trackList{border-radius:0 30px 30px 0;color:#e3c6ff;position:relative}
+.rcMusic #trackList:before{content:"";position:absolute;left:0;height:22px;width:1px;background:#a172c080}
+.rcMusic #trackList svg{height:21px;width:24px}
+.rcMusic #musicToggle:not(.playing) .equalizer{border-color:#ffaa62}
+.rcMusic #musicToggle:hover,.rcMusic #trackList:is(:hover,[aria-expanded=true]){background-color:#432054;color:#fff}
+.rcMusic button:focus-visible{outline:3px solid #ffe8ba;outline-offset:2px}
+#musicPanel{position:absolute;right:-.8rem;top:calc(100% + .9rem);z-index:12;width:min(312px,92vw);padding:.85rem;color:#fff6ef;background:linear-gradient(140deg,#21102f,#110b1b);border:1px solid #ae79dc;border-radius:17px;box-shadow:0 10px 45px #06020dc9,0 0 16px #8b4ac950;text-align:left}
+#musicPanel .tracksLabel{display:flex;justify-content:space-between;align-items:center;padding:0 .15rem 0 .5rem;letter-spacing:.1em;font:700 .82rem Body;color:#ffcb93;text-transform:uppercase}
+#musicPanel .tracksLabel button{display:grid;place-items:center;width:44px;height:44px;color:#fff;border-radius:50%}
+#musicPanel .tracksLabel button:hover{background:#533859}
+#musicPanel [data-song]{display:flex;gap:.75rem;align-items:center;width:100%;min-height:65px;padding:.55rem .65rem;color:#f6eafa;border-radius:12px;border:1px solid transparent;font:700 1rem/1.35 Body;white-space:normal}
+#musicPanel [data-song][aria-pressed=true]{background:#411d67;border-color:#a564eb}
+#musicPanel [data-song]:hover{background:#562981}
+#musicPanel [data-song] small{display:block;color:#e3caef;font:400 .82rem Body;margin-top:.16rem}
+#musicPanel [data-song] .trackDot{width:25px;flex:none;text-align:center;color:#ffcd8f;font:400 .92rem Mono}
+#musicPanel [role=status]{font:400 .86rem/1.45 Body;color:#ffdaa1;padding:.45rem .55rem .2rem}
+@media(max-width:1840px){.topbar .rcMusic .soundText{display:none}}
+@media(min-width:1041px) and (max-width:1590px){.topbar .top-support span{display:none}.topbar .top-support{padding:.72rem}.topbar .topTools{gap:.45rem}}
+@media(min-width:1041px) and (max-width:1370px){.topbar nav{gap:.72vw}.topbar .identity img{width:73px}.topbar video.orbit{width:7.2vw}}
+@media(max-width:1040px){.rcMusic{position:static}#musicPanel{top:calc(100% + .35rem);right:3%;max-height:calc(100dvh - 96px);overflow:auto}}
+@media(max-width:480px){.topbar video.orbit{width:calc(96vw - 270px);object-fit:cover}.topbar .identity img{width:70px}.topbar .topTools{gap:4px}}
+@media(max-width:355px){.topbar .topTools{gap:2px}.topbar .identity img{width:63px}}
+@media(prefers-reduced-motion:reduce){.rcMusic .equalizer i{animation:none!important}}

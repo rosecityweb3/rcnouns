@@ -7,7 +7,59 @@
   let wanted = false, choice = false, transitioning = false, fadeId = 0;
   const icon = (el,name) => one('use',el)?.setAttribute('href','#'+name);
   let trailerAudible = null;
+  const songs=all('#musicPanel [data-song]'), panel=one('#musicPanel');
+  const chooser=one('#trackList'), status=one('#trackStatus'), root=one('.rcMusic');
+  const pref='rcnouns.music.track';
+  let current=songs[0];
+  try { current=songs.find(b=>b.dataset.song===localStorage.getItem(pref)) || current } catch {}
+  if(music.getAttribute('src')!==current.dataset.song)music.src=current.dataset.song;
+  function syncTracks(){
+    const playing=!music.paused;
+    for(const [i,b] of songs.entries()){
+      b.setAttribute('aria-pressed',String(b===current));
+      one('.trackDot',b).textContent=b===current&&playing?'▶':'0'+(i+1);
+    }
+    chooser.title='Choose music · '+current.dataset.title;
+    chooser.setAttribute('aria-label','Choose music, current track '+current.dataset.title);
+    status.textContent=music.error?'Couldn’t load this track. Try again or choose another.':
+      trailerAudible!==null?'Select a song to leave the trailer and play it.':
+      playing?'Now playing · '+current.dataset.title:'Select a track to play it.';
+  }
+  function expand(value,restore=false){
+    chooser.setAttribute('aria-expanded',String(value));
+    panel.hidden=!value;
+    if(value)current.focus({preventScroll:true});
+    else if(restore)chooser.focus({preventScroll:true});
+  }
+  chooser.addEventListener('click',()=>expand(panel.hidden));
+  one('#hideTracks').addEventListener('click',()=>expand(false,true));
+  document.addEventListener('click',e=>{if(!panel.hidden&&!root.contains(e.target))expand(false)});
+  document.addEventListener('focusin',e=>{if(!panel.hidden&&!root.contains(e.target))expand(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!panel.hidden){
+      e.preventDefault();e.stopImmediatePropagation();expand(false,true);
+    }
+  },true);
+  for (const song of songs) song.addEventListener('click',()=>{
+    choice=true;
+    wanted=false;
+    if(transitioning||trailerAudible!==null)one('#skipIntro')?.click();
+    tracks.forEach(v=>v.pause());
+    if(song!==current||music.error){
+      hold();
+      current=song;
+      music.src=song.dataset.song;
+      music.load();
+      try{localStorage.setItem(pref,song.dataset.song)}catch{}
+    }
+    wanted=true;
+    musicState();
+    expand(false);
+    toggle.focus({preventScroll:true});
+    start();
+  });
   function musicState() {
+    syncTracks();
     if (trailerAudible !== null) {
       const label = trailerAudible ? 'Mute trailer' : 'Turn on trailer sound';
       toggle.title = label;
@@ -19,13 +71,13 @@
       return;
     }
     const playing = !music.paused;
-    const label = (playing ? 'Pause' : 'Play')+' Saxo Bap';
+    const label = (playing ? 'Pause' : 'Play')+ ' '+current.dataset.title;
     toggle.title = label;
     toggle.setAttribute('aria-label',label);
     toggle.setAttribute('aria-pressed',String(playing));
     toggle.classList.toggle('playing',playing);
     toggle.classList.toggle('waiting',!playing && wanted && !transitioning && !busy());
-    one('.soundText',toggle).textContent = playing ? 'Saxo Bap' : 'Play theme';
+    one('.soundText',toggle).textContent = current.dataset.short;
   }
   function busy() {
     return (movie && !movie.paused && !movie.ended) || tracks.some(v=>!v.paused && !v.ended && !v.muted);
@@ -52,7 +104,7 @@
     } catch { /* If playback needs a gesture, the header remains a real play button. */ }
     musicState();
   }
-  ['playing','pause','error'].forEach(evt=>music.addEventListener(evt,musicState));
+  ['playing','pause','error','loadedmetadata'].forEach(evt=>music.addEventListener(evt,musicState));
   window.rcTheme={
     beforeIntro() {transitioning=true;hold()},
     trailerSound(enabled) {trailerAudible = enabled;musicState()},
@@ -65,6 +117,7 @@
     }
   };
   toggle.addEventListener('click',()=>{
+    expand(false);
     if (trailerAudible !== null) {one('#sound').click();return}
     choice=true;
     wanted=music.paused;

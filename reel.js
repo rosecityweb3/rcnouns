@@ -22,7 +22,7 @@ if(el('reel')){
  const status=el('reelStatus');
  function show(){
   const item=list[n];el('controls').hidden=list.length<2;
-  if(!item){status.textContent='Approved artwork will appear here. Until then, explore the eight frames that started it all.';el('piece').src=el('fullPiece').href='lineup.webp';el('credit').textContent='The flagship lineup · Art by Giddy';el('piece').alt='Eight flagship designs';return}
+  if(!item){status.textContent='Approved artwork will appear here. Until then, explore the eight frames that started it all.';el('piece').src=el('fullPiece').href='lineup.webp';el('credit').textContent='The flagship lineup · Art by Giddy';el('piece').alt='Giddy’s eight Noggles designs, including gold RoseVines, orange RC Boxers and a holographic purple visor.';return}
   el('piece').alt=item.alt||item.title;el('piece').src=el('fullPiece').href=item.file;
   el('credit').textContent=item.title+' — '+item.artist;
   status.textContent='Artwork '+(n+1)+' of '+list.length;el('pauseReel').textContent=playing?'Pause':'Play';

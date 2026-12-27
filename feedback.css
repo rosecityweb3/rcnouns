@@ -1,20 +1,58 @@
-/* Matching announcements keep the two contest deadlines and entry paths distinct. */
-.rc-calls{display:flex;isolation:isolate;position:relative}
-.rc-calls a{flex:1;display:flex;align-items:center;justify-content:center;gap:.65em;min-height:48px;padding:.64em .55em;text-align:center;color:#1a0d2c;background:#ffd399;font:700 clamp(.9rem,1.25vw,1.1rem)/1.24 Body,sans-serif}
-.rc-calls a:last-child{background:#d4baff}
-.rc-calls a:is(:hover,:focus-visible){background:#fff0cc;color:#220d34;outline-offset:-4px;outline-color:#471073}
-.rc-calls a:only-child{flex-wrap:wrap;gap:.3em .65em}
-.rc-calls span{font-size:.94em}
-.rc-calls svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin-left:.25em}
-.rc-calls b{font:inherit}
-@media(max-width:960px){
- .rc-calls a:not(:only-child){flex-direction:column;gap:.22em}
+/* The glow lives outside the pills, away from the text. */
+.rc-calls{
+ display:flex;align-items:center;justify-content:center;gap:clamp(.75rem,1.8vw,1.65rem);
+ padding:1.1rem 3%;position:relative;isolation:isolate;
+ background:linear-gradient(90deg,#090613b8,#140b24ab,#090613b8),url("stars.webp") center 34%/550px;
 }
-@media(max-width:520px){
- .rc-calls a:not(:only-child){font-size:clamp(.8rem,3.65vw,1rem);padding:.8em .19em}
- .rc-calls a:not(:only-child) b{display:none}
- .rc-calls a:only-child{font-size:.92rem}
+.rc-calls[hidden],.rc-calls:not(:has(a:not([hidden]))){display:none}
+.rc-calls a{
+ --rim:#ffb675;--glow:255 102 35;--ink:#210b16;
+ display:flex;align-items:center;justify-content:center;gap:.85rem;min-height:54px;
+ padding:.85rem clamp(1.15rem,2vw,2.1rem);border:1.5px solid var(--rim);border-radius:99rem;
+ text-align:center;color:var(--ink);background:linear-gradient(170deg,#ffaf56,#ff873b 48%,#ff722b);
+ box-shadow:0 0 10px rgb(var(--glow)/.36),0 0 30px rgb(var(--glow)/.22),inset 0 1px 0 #fff5;
+ font:700 clamp(.94rem,1.18vw,1.12rem)/1.23 Body,sans-serif;
+ transition:box-shadow .2s,transform .2s,border-color .2s;
 }
+.rc-calls a[data-feedback-open]{
+ --rim:#bd8dff;--glow:165 86 255;--ink:#fffafd;
+ background:linear-gradient(160deg,#7433c8,#5b21a9 60%,#49178c);
+}
+.rc-calls strong,.rc-calls b{font:inherit}
+.rc-calls .deadline{font-size:.92em;display:flex;align-items:center;gap:.6em;border-inline-start:1px solid currentColor;padding-left:.85rem}
+.rc-calls .icon{width:1.13em;height:1.13em;stroke-width:2.45}
+.rc-calls .prizeIcon{flex:none;height:1.35em;width:auto;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+.rc-calls a:is(:hover,:focus-visible){border-color:#fff4ce;box-shadow:0 0 12px rgb(var(--glow)/.72),0 0 35px rgb(var(--glow)/.41),inset 0 1px 0 #fff5}
+.rc-calls a:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.rc-calls a:hover{transform:translateY(-2px)}}
+@media(max-width:1020px){
+ .rc-calls{gap:.85rem;padding:.95rem 2.5%}
+ .rc-calls a{padding:.8rem 1.05rem;gap:.6rem}
+ .rc-calls .deadline{padding-left:.6rem}
+}
+@media(max-width:920px){
+ .rc-calls a:not(:only-child){display:grid;grid-template-columns:auto 1fr;gap:.2em .72em;padding:.65rem 1.4rem}
+ .rc-calls a:not(:only-child) .prizeIcon{grid-row:span 2;font-size:1.22em}
+ .rc-calls a:not(:only-child) .deadline{justify-content:center;padding:0;border:none}
+}
+@media(max-width:650px){
+ .rc-calls{gap:.65rem;padding:.83rem .75rem}
+ .rc-calls a:not(:only-child){display:flex;flex:1 1 0;min-width:0;flex-direction:column;padding:.75rem .35rem;font-size:clamp(.85rem,3.9vw,1.04rem);line-height:1.22}
+ .rc-calls a:not(:only-child) :is(b,.prizeIcon){display:none}
+ .rc-calls .deadline{gap:.25em}
+ .rc-calls a:only-child{flex-wrap:wrap;gap:.22rem .65rem}
+ .rc-calls a:only-child .deadline{padding:0;border:none}
+}
+@media(max-width:460px){
+ .rc-calls a:only-child{flex-direction:column;padding:.8rem 1.65rem}
+ .rc-calls a:only-child .prizeIcon{display:none}
+}
+@media(max-width:359px){
+ .rc-calls{flex-wrap:wrap}
+ .rc-calls a:not(:only-child){flex:1 0 100%;flex-direction:row;gap:.5rem;flex-wrap:wrap;padding:.64rem .45rem;min-height:48px}
+}
+@media(forced-colors:active){.rc-calls a{border:2px solid LinkText}}
+
 .feedback,.fbNotes{margin-inline:auto}
 .feedback{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:6%;width:min(88%,1240px);padding:clamp(2.5rem,5.5vw,5.5rem) 0}
 .feedback>*,.fbProfiles>*{min-width:0}
