@@ -35,21 +35,25 @@
 }
 @media(min-width:1041px) and (max-width:1780px){
  .topbar .soundText{display:none}
- .topbar nav{gap:1.15vw}
- .topbar nav a{font-size:clamp(.82rem,1.07vw,1rem)}
+ .topbar nav{gap:1.02vw}
+ .topbar nav a{font-size:clamp(.82rem,1.01vw,1rem)}
  .topbar video.orbit{width:13vw}
  .topbar .topTools{gap:.7rem}
 }
-@media(min-width:1041px) and (max-width:1300px){
- .topbar nav{gap:.88vw}
- .topbar nav a{font-size:clamp(.78rem,1.15vw,.86rem)}
+@media(min-width:1041px) and (max-width:1440px){
+ .topbar nav{gap:1vw}
+ .topbar nav a{font-size:clamp(.78rem,1.06vw,.95rem)}
  .topbar .identity img{width:79px}
  .topbar video.orbit{width:11vw}
  .topbar .top-support span{display:none}
  .topbar .top-support{padding:.72rem}
 }
+@media(min-width:1041px) and (max-width:1100px){
+ .topbar nav{gap:.83vw}
+ .topbar{width:96%;gap:.7vw}
+}
 @media(min-width:1781px){
- .topbar nav{gap:min(1.04vw,20px)}
+ .topbar nav{gap:min(1.02vw,19px)}
  .topbar video.orbit{width:clamp(238px,17vw,290px)}
  .topbar nav a{font-size:1rem}
 }

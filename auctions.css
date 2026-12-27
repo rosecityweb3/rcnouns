@@ -1,0 +1,90 @@
+/* This is the construction notice only. The auction and its controls come later. */
+.buildZone{
+ --ink:#100718;
+ --tape:#ffce36;
+ --stage:clamp(590px,calc(100svh - clamp(80px,6vw,100px)),1100px);
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:var(--stage);display:grid;place-items:center;
+ padding:1rem 0 clamp(6.8rem,12.5svh,9.5rem);
+ background:radial-gradient(ellipse at 50% 56%,#893b9f60,transparent 64%),
+            linear-gradient(0deg,#0a041bed 0%,transparent 56%);
+}
+.buildZone:before,.buildZone:after,.lights,.lights:before,.lights:after{
+ content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;
+}
+.buildZone:before{
+ background:repeating-conic-gradient(from 5deg at 50% 47%,#d088ff30 0deg 1.8deg,transparent 2deg 10deg,#963dfb36 10deg 14deg,transparent 15deg 22deg);
+ mask-image:radial-gradient(ellipse,black 20%,transparent 74%);
+}
+.buildZone:after{
+ opacity:.48;background:radial-gradient(circle,#090315 1.5px,transparent 1.9px) center / 7px 7px;
+ mask-image:radial-gradient(ellipse 60% 58% at 50% 50%,black,transparent);
+}
+.lights:before,.lights:after{
+ inset:0 auto 0 0;width:47%;
+ background:linear-gradient(135deg,transparent 28%,#7b4bb333);
+ clip-path:polygon(0 21%,0 70%,100% 100%,86% 100%);
+}
+.lights:after{left:auto;right:0;transform:scaleX(-1)}
+.auctionArt{
+ container-type:inline-size;position:relative;text-align:center;
+ width:min(91%,calc(var(--stage) * .965),940px);
+}
+.rig{margin:0 auto;width:64%;position:relative;transform-origin:50% 0;bottom:2.5cqw}
+.rig svg{display:block;width:100%;height:auto;overflow:visible}
+.buildZone h1{
+ position:relative;margin:1.05cqw 0 0;line-height:.87;font-size:22cqw;
+ color:#fff6dc;letter-spacing:-.027em;font-style:italic;
+ transform:rotate(-3.5deg);filter:drop-shadow(.23cqw 1.05cqw 0 var(--ink)) drop-shadow(0 .8cqw 1.8cqw #08051683);
+}
+.buildZone h1 span,.buildZone h1 em{
+ display:block;white-space:nowrap;-webkit-text-stroke:1.52cqw var(--ink);
+ paint-order:stroke fill;
+}
+.buildZone h1 em{font-size:16.65cqw;color:#ff9838;margin:0;letter-spacing:-.023em}
+@supports ((background-clip:text) and (paint-order:stroke fill)){
+ .buildZone h1 em{position:relative}
+ .buildZone h1 em:after{
+  content:"Coming Soon!" / "";position:absolute;inset:0;-webkit-text-stroke:0;
+  background:linear-gradient(178deg,#ffde67 5%,#ff9b37 46%,#ff602c 81%);
+  background-clip:text;color:transparent;
+ }
+}
+.barricade{position:absolute;bottom:clamp(4.6rem,9.2svh,7.6rem);left:0;width:100%;font-size:clamp(1rem,2.1vw,2.4rem)}
+.tape{position:absolute;inset:0 -10% auto;height:2.3em;color:#150f1b;display:flex;justify-content:center;align-items:center;overflow:hidden;
+ border-block:.08em solid var(--ink);box-shadow:0 .4em .7em #070211a6;
+}
+.backTape{background:repeating-linear-gradient(-55deg,#17121d 0 1em,#ee8828 1.01em 2.02em);transform:rotate(3.8deg);border-color:#0c0512}
+.frontTape{background:linear-gradient(#ffdf5d 1%,#ffd434 34%,#ffc32d 95%,#eaa11a);transform:rotate(-3deg)}
+.tapeText,.tapeText span{display:flex;align-items:center;flex:none}
+.tapeText{font:700 1em/1 Display,Impact,sans-serif;letter-spacing:.036em;text-transform:uppercase;white-space:nowrap}
+.tapeText svg{width:2em;height:.8em;margin:0 .62em}
+.tapeText span:after{content:"";width:2.4em;height:1em;transform:skew(-29deg);margin:0 .18em 0 .87em;background:repeating-linear-gradient(90deg,currentColor 0 .36em,transparent .36em .67em)}
+@media(min-width:1900px){
+ .barricade{bottom:7.8rem}
+ .frontTape{transform:rotate(-1.9deg)}.backTape{transform:rotate(2.2deg)}
+}
+@media(max-width:760px){
+ .buildZone{--stage:clamp(545px,calc(100svh - 70px),810px);padding-bottom:6.5rem}
+ .auctionArt{width:min(95%,calc(var(--stage) * 1.02))}
+ .barricade{bottom:clamp(4rem,10svh,5.5rem);font-size:clamp(1.04rem,3.85vw,1.45rem)}
+ .frontTape{transform:rotate(-5.7deg)}.backTape{transform:rotate(7deg)}
+}
+@media(max-aspect-ratio: 3/4) and (max-width:760px){
+ .rig{width:91%}
+ .auctionArt{width:min(95%,calc(var(--stage) * .625))}
+ .buildZone h1{margin-top:2.7cqw;font-size:23.8cqw;line-height:.9}
+ .buildZone h1 em{font-size:27.2cqw;line-height:.87;white-space:normal}
+ .buildZone h1 span,.buildZone h1 em{-webkit-text-stroke:2cqw var(--ink)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rig{animation:lowerFrames 2.8s both}
+ @keyframes lowerFrames{
+  0%{transform:translateY(-15%) rotate(-4deg)}
+  33%{transform:translateY(1%) rotate(2.2deg)}
+  63%{transform:translateY(-.6%) rotate(-1deg)}
+  84%{transform:rotate(.4deg)}
+  100%{transform:none}
+ }
+}
+@media(forced-colors:active){.buildZone h1 span,.buildZone h1 em{color:CanvasText;-webkit-text-stroke:0}.buildZone h1 em:after{display:none}.buildZone h1{filter:none}}
