@@ -1,0 +1,33 @@
+.firstYes{padding-block:clamp(3.1rem,6vw,6rem) 3rem}
+.firstYes h1,.firstYes h2{font-family:Display,sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:-.023em;line-height:.94}
+.firstYes h1{font-size:clamp(4.2rem,8.5vw,8.5rem);margin:.19em 0 .24em}
+.firstYes h2{font-size:clamp(2.55rem,4vw,4.4rem);margin:.25em 0}
+.firstYes :is(h1,h2) em{color:#ffa36b}
+.firstYes .eyebrow{color:#ffbb89;font-weight:700;letter-spacing:.09em}
+.firstYes p{font-size:clamp(1.05rem,1.35vw,1.34rem);line-height:1.54;max-width:48ch;margin:.75em 0;color:#ede6f6}
+.firstYes .yesHead p{max-width:64ch}
+.who,.yesHero,.yesBook{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,7rem);align-items:start}
+.who{margin-block:3rem}
+.who figure,.yesCab{margin:0}
+.who figure{position:relative;margin-bottom:2.3rem;background:#291c3e;box-shadow:7px 7px #eb7541;overflow:hidden;border:1px solid #ffcb97}
+.who article+article figure{box-shadow:7px 7px #a78ddc}
+.who figure img{width:100%;height:auto;aspect-ratio:1}
+.who figure figcaption{background:#140d21;color:#ffe0a7;padding:.85rem 1rem;font:1rem Mono}
+.yesEnd,.yesBook{border-top:1px solid #e6c3ff55;margin-top:clamp(2.8rem,6vw,6rem);padding-top:clamp(2.5rem,5vw,5rem)}
+.yesEnd{display:flex;align-items:center;gap:1.75rem 3rem;flex-wrap:wrap;justify-content:space-between;margin-bottom:2.6rem}
+.yesEnd p{max-width:62ch}
+.yesHero{align-items:center;gap:3vw}
+.yesCab{background:#0b0618;border:1px solid #dbb58888;border-radius:50% 50% 1.1rem 1.1rem;overflow:hidden}
+.caseArt{aspect-ratio:1;background:url(hall-still.webp) 80% center/cover}
+.caseArt canvas{width:100%;display:block;height:auto}
+.yesCab figcaption{display:flex;align-items:center;justify-content:space-between;gap:.45rem;color:#ffdead;font:clamp(.78rem,1.1vw,1rem)/1.3 Mono;padding:.55rem 1rem;border-top:1px solid #dba06855}
+.yesCab button{min-height:44px;color:#fde2ad}
+.yesCab button[hidden]{display:none}
+.yesBook dl{margin:0}
+.yesBook dl div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1rem;border-bottom:1px solid #d7bcff55}
+.yesBook dd{margin:0;text-align:right;color:#ffdd9d;font:1rem/1.4 Mono}
+.yesBook dt{font-size:1.15rem;font-weight:700}
+.yesBook summary{cursor:pointer;padding:1rem 0;color:#ffcf93}
+.yesBook details p{font-size:1rem}
+#caseAmount{font:bold 2rem Body;color:#f9d77d}
+@media(max-width:800px){.who,.yesHero,.yesBook{grid-template-columns:1fr;gap:2rem}.who{gap:3rem}.firstYes .yesCab{width:min(100%,490px);margin-inline:auto}.yesBook dd{font-size:.85rem}.yesBook dt{font-size:1rem}.firstYes h1{font-size:clamp(3.3rem,14vw,5.9rem)}.who figure figcaption{font-size:.85rem}}

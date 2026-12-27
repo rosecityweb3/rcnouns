@@ -26,6 +26,7 @@
  "cast.js": null,
  "caveat-OFL.txt": null,
  "city-events.json": null,
+ "coin-case.js": null,
  "community.css": null,
  "contest-share.jpg": null,
  "contest.html": null,
@@ -41,6 +42,7 @@
  "feedback.css": null,
  "feedback.html": null,
  "feedback.js": null,
+ "first-yes.css": null,
  "forevers-still.webp": null,
  "forevers.mp4": "20b0a798d696a0fc371fecb3328c7b3b7b1601dd8d55617d1ffad1389a43bdc4",
  "frame-10.png": null,
@@ -50,6 +52,7 @@
  "frame-7.png": null,
  "frame-8.png": null,
  "frame-9.png": null,
+ "fund.html": null,
  "gallery.html": null,
  "giddy-cooks.gif": null,
  "giddy-creates.mp4": "5ead03db28f64c08457fde7fe09a9e6ff829e76d754a8bc03c283dd1fc854584",
@@ -90,5 +93,6 @@
  "studio.js": null,
  "submit.html": null,
  "taylor.png": null,
+ "team.html": null,
  "vault.js": null
 }

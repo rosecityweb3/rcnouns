@@ -84,3 +84,7 @@
  .topbar .topTools{gap:2px}
  .topbar video.orbit{width:calc(96vw - 210px)}
 }
+
+.yesLinks{display:flex;align-items:center;gap:.8rem 1.4rem;flex-wrap:wrap;margin-top:1.15rem}
+.yesLinks a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:1041px) and (max-width:1250px){.topbar{width:97%;gap:.52vw}.topbar nav{gap:.75vw}.topbar video.orbit{width:8vw}}
