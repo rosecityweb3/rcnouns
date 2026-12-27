@@ -56,3 +56,27 @@
 .vaultNetworks b{font-size:1.02rem}.vaultNetworks b:before{content:'';display:inline-block;width:10px;height:10px;background:#b497ff;transform:rotate(45deg);margin-right:.62rem}
 .vaultNetworks a+a b:before{border-radius:50%;background:#538aff}
 .vaultNetworks span{font:.85rem Mono;color:#ffcc9c}
+
+/* Put one-ticket cost before the external mint. Setup takes no script or wallet. */
+.call .mintNote{background:linear-gradient(125deg,#2e1b42,#170e28);border:1px solid #986491;border-left:4px solid #ff9e5c;padding:1.18rem 1.35rem .6rem;border-radius:.85rem;margin-top:1.3rem;max-width:38rem;scroll-margin-top:5.8rem;box-shadow:0 12px 36px #0d051344}
+.mintTop,.mintHelp{display:flex;justify-content:space-between;align-items:center;gap:.35rem .8rem;flex-wrap:wrap}
+.call .mintTop h2{font:700 clamp(1.75rem,2.7vw,2.45rem)/1 Display,sans-serif;letter-spacing:0;margin:0;text-transform:uppercase}
+.mintTop span{font:bold .85rem Body;color:#211338;background:#cbb8ff;padding:.2rem .68rem;border-radius:1rem}
+.call .mintNote p,.mintNote ol{font:1rem/1.48 Body,sans-serif;color:#f2ecf8;margin:.45rem 0 .85rem}
+.call .mintNote .mintPrice{color:#ffda9c;font-weight:700;font-size:1.16rem;margin:.65rem 0 .35rem}
+.mintNote details{border-block:1px solid #bda1dc66;margin:0;padding:0;background:none}
+.mintNote details summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.7rem 0;font:700 1.02rem/1.35 Body,sans-serif;color:#ffe3aa;min-height:48px;list-style:none}
+.mintNote summary::-webkit-details-marker{display:none}
+.mintNote details summary::after{content:"+";font:1.4rem/1 Mono;color:inherit}
+.mintNote details[open] summary::after{content:"−"}
+.mintNote ol{list-style:decimal;padding-left:1.3rem}
+.mintNote li{padding-left:.24rem;margin:0 0 .85em}
+.mintNote li::marker,.mintNote li strong{font-weight:700;color:#ffda9c}
+.mintNote .mintHelp{margin-top:.15rem;font-size:.95rem;color:#eee6f8}
+.call .mintNote a{color:#ffca93;text-decoration:underline;text-underline-offset:.22rem;font-weight:700}
+.mintHelp a{display:inline-flex;align-items:center;min-height:44px}
+.call .mintNote .costSource{font-size:.94rem;color:#e0d5ee}
+.call .mintNote+.actions{margin-top:1.15rem}
+.mintNote a:focus-visible,.mintNote summary:focus-visible{outline:3px solid #fff4ca;outline-offset:3px}
+#scholarships{scroll-margin-top:5.8rem}
+@media(max-width:540px){.call .mintNote{padding:1rem .95rem .48rem}.mintNote .mintHelp{gap:.15rem .6rem;margin-top:.55rem}.mintNote .mintTop h2{font-size:1.65rem}.call .mintNote+.actions{gap:.8rem}.call .mintNote+.actions a{flex:auto;justify-content:center}}

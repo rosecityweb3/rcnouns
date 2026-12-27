@@ -31,3 +31,12 @@
 .yesBook details p{font-size:1rem}
 #caseAmount{font:bold 2rem Body;color:#f9d77d}
 @media(max-width:800px){.who,.yesHero,.yesBook{grid-template-columns:1fr;gap:2rem}.who{gap:3rem}.firstYes .yesCab{width:min(100%,490px);margin-inline:auto}.yesBook dd{font-size:.85rem}.yesBook dt{font-size:1rem}.firstYes h1{font-size:clamp(3.3rem,14vw,5.9rem)}.who figure figcaption{font-size:.85rem}}
+
+.firstYes .grantLink{color:#ffdb94;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.micro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,6rem);align-items:center;border-top:1px solid #e6c3ff55;margin-top:clamp(3rem,6vw,6rem);padding-top:clamp(3rem,5vw,5rem);scroll-margin-top:4rem}
+.firstYes .firstStory{color:#210f29;padding:clamp(1.4rem,3vw,3rem);background:#fff1d6;box-shadow:7px 7px #e67841;border-radius:3px}
+.firstYes .firstStory .eyebrow{color:#80320f}
+.firstYes .firstStory h3{font:italic 700 clamp(2.05rem,3.3vw,3.7rem)/1 Display;text-transform:uppercase;margin:.3em 0}
+.firstYes .firstStory p{color:#2e1937;font-size:clamp(1rem,1.21vw,1.2rem)}
+.firstYes .firstStory p:last-child{margin-bottom:0;border-top:1px solid #b88d70;padding-top:.85em}
+@media(max-width:800px){.micro{grid-template-columns:1fr}}
