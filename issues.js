@@ -1,0 +1,38 @@
+/* Public issue calendar. Dates include the Portland UTC offset. Add an approved
+   watch URL to "video" when the episode is ready. Never put private media here.
+   The paper extras have their own schedule, independent of the films. */
+window.SauviIssues = [
+  {date:"2027-02-06T10:00:00-08:00", video:"", label:"RoseVine", file:"10-RoseVine-Frames-Gold.png", crop:[520,468,937,605],
+    story:"Sauvi tries to draw the vine in one perfect line. His pencil slips. Right where he went off course, a new leaf appears.",
+    prompt:"Keep the first line you’d usually erase. What could grow from it?"},
+  {date:"2027-03-06T10:00:00-08:00", video:"", label:"RC Boxers", file:"15-RC-Boxers-Orange.png", crop:[225,353,589,530],
+    story:"The little gloves tap together twice. Sauvi taps back. This time, they leave a beat for him.",
+    prompt:"Tap out a rhythm for the walk home. What happens when you miss a beat?"},
+  {date:"2027-04-03T10:00:00-07:00", video:"", label:"Rose Petal", file:"06-Rose-Petal-Frames-Orange.png", crop:[527,553,873,940],
+    story:"A red petal drifts past Sauvi’s shoulder. He cups it in his hands. For one second the whole Hall smells like rain on a Portland sidewalk.",
+    prompt:"Draw a place you miss using only the colors you remember."},
+  {date:"2027-05-01T10:00:00-07:00", video:"", label:"Rose SpyGlass", file:"11-The-Rose-SpyGlass-Orange.png", crop:[518,460,930,720],
+    story:"Sauvi squints at the distant skyline. Something on the bridge is waving. He lowers the frames and the bridge goes dark.",
+    prompt:"Who saw Sauvi first? Draw the scene from their side of the river."},
+  {date:"2027-06-05T10:00:00-07:00", video:"", label:"VR Cities", file:"14-VR-Cities-Purple.png", crop:[529,204,1149,702],
+    story:"In a tiny city of light, Sauvi spots a blank wall. A little version of himself waits there, paintbrush in hand.",
+    prompt:"Give that wall a mural. What would you want the neighborhood to see?"},
+  {date:"2027-07-03T10:00:00-07:00", video:"", label:"Pixel Sunset", file:"04-Pixel-Gradient-Sunset-gradient.png", crop:[518,438,947,851],
+    story:"Sauvi tries to match the last color of the sunset. By the time he mixes it, the sky has changed. He keeps both colors.",
+    prompt:"Pick two colors from your sky. Invent a name for the one in between."},
+  {date:"2027-08-07T10:00:00-07:00", video:"", label:"Mu’s Circle", file:"16-Mus-Circle-Red.png", crop:[263,225,504,240],
+    story:"Through one lens Sauvi sees his very first sketch. Through the other, the same drawing with one small change. He leans closer.",
+    prompt:"Choose an old sketch. Change one detail to show how far you’ve come."},
+  {date:"2027-09-04T10:00:00-07:00", video:"", label:"Circle Specs", file:"17-Circle-Specs-Orange.png", crop:[229,364,578,280],
+    story:"Sauvi draws a circle and slides the page across the table. A second hand draws another. Neither of them reaches for the eraser.",
+    prompt:"Start a pair of Noggles with a friend. Each of you gets one lens."},
+  {date:"2027-10-02T10:00:00-07:00",video:"",label:"Open Hand",file:"dark-sage.webp",portrait:true,crop:[0,0,2048,1591],
+    story:"Sauvi opens his hand. The little light he’s been trying to catch all night settles on his palm.",
+    prompt:"What could Sauvi learn by letting go? Draw the instant before the light lands."},
+  {date:"2027-11-06T10:00:00-07:00",video:"",label:"A quiet minute",file:"sauvi-sage.webp",portrait:true,crop:[0,0,1080,1080],
+    story:"For once, Sauvi sits still long enough to hear the soft scratch of a pencil. Someone nearby is drawing him.",
+    prompt:"Sketch someone who taught you a skill. Include one little detail only you would notice."},
+  {date:"2027-12-04T10:00:00-08:00",video:"",label:"City lights",file:"sauvi.webp",portrait:true,crop:[0,0,720,1080],
+    story:"A light in a studio window catches Sauvi’s eye. Taped to the glass is a pair of Noggles cut from a page of someone’s sketchbook.",
+    prompt:"Design a pair for your block. Leave a tiny clue about its power for the next artist to find."}
+];
