@@ -124,3 +124,16 @@
  .slotLabel{font-size:.8rem}
  .printNo{font-size:.76rem}
 }
+#binderBackup{margin:1.3rem auto 0;border-top:1px solid #a379bf69;line-height:1.5}
+#binderBackup summary{padding:1rem 0;cursor:pointer;font-weight:700;color:#ffce99}
+#binderBackup summary:focus-visible{outline-offset:0}
+#binderBackup p,#binderBackup small{display:block;max-width:56ch;color:#eadefb;margin:.2rem 0 .8rem}
+#binderBackup label{font-weight:700;display:block;margin:1rem 0 .35rem}
+#binderBackup #binderStatus{color:#ffdfa6}
+.codeLine{display:flex;gap:.5rem;max-width:26rem;flex-wrap:wrap}
+.codeLine input,.codeLine button{border-radius:.55rem;min-height:46px}
+.codeLine input{background:#10091e;color:#fff;border:1px solid #b289cc;font:1rem Mono,monospace;min-width:0;flex:1 1 10rem;padding:.55rem .7rem}
+.codeLine input::placeholder{color:#bdaacd}
+.codeLine button{padding:.55rem .9rem;background:#ffb176;color:#200d27;text-align:center;font-weight:700}
+#bonusPocket{display:block;width:100%;text-align:center;margin:1.3rem 0 2rem;padding:1.4rem;color:#fff4dc;background:radial-gradient(ellipse,#591b89bb,#14082fc9),url("stars.webp") center/cover;border:1px solid #fed4a1;border-radius:.85rem;box-shadow:0 0 22px #a02ef83b,inset 0 0 22px #bc64ff55;font:italic 700 clamp(1.65rem,4vw,3rem)/1.1 Display,sans-serif}
+#bonusPocket span{display:block;font:1rem Mono,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;color:#ffd394}

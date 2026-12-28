@@ -88,9 +88,61 @@
   const pages=Math.ceil(book.length/perPage);
   const releaseDay=new Intl.DateTimeFormat('en-US',{timeZone,month:'short',day:'numeric'});
   let page=0,local=true,front=null,reverse=null,printUrl='',selected=0,bindFocus=false;
+  // The pilot is a collection checklist. The code represents the 12 regular
+  // pockets in this season, with two check digits for typing errors. It
+  // contains no identity, account, credentials or proof of ownership.
+  const bonus=book.length;
+  const special={label:'The Nexus',file:'stars.webp',story:'Sauvi holds all twelve cards up to the light. The compass turns. This time it points to the empty chair beside him.',prompt:'Who would you invite to draw the next chapter? Leave a clue for them.'};
+  const cardFor=i=>i===bonus?special:book[i];
+  const numberFor=i=>i===bonus?'XIII':pad(i);
+  const complete=()=>upcoming===bonus-1&&book.every((_,i)=>holdings.has(i));
+  function keep(i){
+    if(local)try{localStorage.setItem(pocketKey(i),'1')}catch{temporary()}
+    holdings.add(i)
+  }
+  function makeCode(mask){
+    return 'RC27-'+String(mask).padStart(4,'0')+'-'+pad(mask%97)
+  }
+  function backupInfo(){
+    const mask=book.reduce((v,_,i)=>holdings.has(i)&&i<=upcoming?v|(1<<i):v,0);
+    by('backupRow').hidden=!mask;
+    by('myCode').value=mask?makeCode(mask):'';
+    by('bonusPocket').hidden=!complete()
+  }
+  by('copyBinder').onclick=async()=>{
+    const field=by('myCode'),status=by('binderStatus');
+    try{
+      await navigator.clipboard.writeText(field.value);
+      status.textContent='Copied. Paste this code into Notes or a message to yourself.'
+    }catch{
+      field.focus();field.select();field.setSelectionRange(0,field.value.length);
+      status.textContent='Copy the selected code or take a screenshot.'
+    }
+  };
+  by('restoreForm').onsubmit=e=>{
+    e.preventDefault();
+    const field=by('restoreCode'),status=by('binderStatus');
+    const code=field.value.toUpperCase().replace(/[\s-]/g,'');
+    const mask=Number(code.slice(4,8));
+    if(!/^RC27\d{6}$/.test(code)||mask<1||mask>=(1<<bonus)||makeCode(mask).replaceAll('-','')!==code){
+      status.textContent='Check the code. It should start with RC27 and have six more digits.';return
+    }
+    if(mask>>>(upcoming+1)){
+      status.textContent='This code includes a later issue. Check your device date or try again on release day.';return
+    }
+    let added=0;
+    book.forEach((_,i)=>{
+      if((mask&(1<<i))&&!holdings.has(i)){keep(i);added++;page=Math.floor(i/perPage)}
+    });
+    renderBinder();field.value='';
+    status.textContent=(added?'Restored '+added+(added===1?' card. ':' cards. '):'You already have those cards. ')+
+      (complete()?'A secret pocket has opened above. ': '')+
+      (local?'Save the latest code for the full binder.':'Storage is off. Save the code before leaving.')
+  };
+  by('bonusPocket').onclick=()=>{if(complete())openCard(bonus)};
   function temporary(){
     local=false;
-    by('binderNote').textContent='Storage is unavailable. This binder lasts until you reload. Download each card to keep it.'
+    by('binderNote').textContent='Storage is unavailable. This binder lasts until you reload. Save your code before leaving.'
   }
   function loadPocketFlags(){
     try{
@@ -132,9 +184,11 @@
     if(oldFocus!=null)slots.querySelector('[data-index="'+oldFocus+'"]')?.focus({preventScroll:true});
     by('pageNum').textContent='Page '+(page+1)+' of '+pages;
     by('prevPage').disabled=page===0;by('nextPage').disabled=page===pages-1;
+    backupInfo();
     if(modal.open)buttonLabel()
   }
   function buttonLabel(){
+    if(selected===bonus){by('addCard').textContent='Back to my binder';return}
     by('addCard').textContent=holdings.has(selected)?'View in my binder ↓':'Add to my binder'
   }
   function turn(step){
@@ -145,14 +199,16 @@
   by('prevPage').onclick=()=>turn(-1);
   by('nextPage').onclick=()=>turn(1);
   by('addCard').onclick=()=>{
+    if(selected===bonus){bindFocus=true;modal.close();return}
     if(selected>upcoming||!front)return;
     page=Math.floor(selected/perPage);
     if(holdings.has(selected)){
       bindFocus=true;modal.close();return
     }
-    if(local)try{localStorage.setItem(pocketKey(selected),'1')}catch{temporary()}
-    holdings.add(selected);renderBinder();
-    by('cardMsg').textContent=local?'Card '+pad(selected)+' added to your binder.':'Added for this visit. Download to keep it.'
+    keep(selected);renderBinder();
+    by('binderStatus').textContent='';
+    by('cardMsg').textContent=(complete()?'Secret pocket unlocked! ':local?'Added! ':'For this visit. ')+
+      'Keep this code · '+by('myCode').value
   };
   window.addEventListener('storage',e=>{
     if(local&&(e.key===null||e.key.startsWith('rcnouns.sauvi.2027.'))){
@@ -161,10 +217,10 @@
   });
   let fromShelf=false;
   function openCard(i,shelf=false){
-    if(i<0||i>upcoming||modal.open)return;
+    if(modal.open||(i===bonus?!complete():i<0||i>upcoming))return;
     selected=i;back=false;bindFocus=false;fromShelf=shelf;
-    const serial=++drawing,item=book[i];
-    by('envelopeTitle').textContent='Collector card · '+pad(i);
+    const serial=++drawing,item=cardFor(i);
+    by('envelopeTitle').textContent='Collector card · '+numberFor(i);
     for(const id of ['getCard','paperCard','addCard','flipCard'])by(id).hidden=true;
     by('cardMsg').textContent='Opening your card…';
     paper.getContext('2d').clearRect(0,0,paper.width,paper.height);
@@ -175,17 +231,17 @@
       if(serial!==drawing||!modal.open)return;
       front=paintCard(i,item,img,false);reverse=paintCard(i,item,img,true);
       buttonLabel();by('flipCard').hidden=by('addCard').hidden=false;
-      by('cardMsg').textContent=holdings.has(i)?'In your binder · No. '+pad(i):'Free to collect. No wallet needed.';
+      by('cardMsg').textContent=i===bonus?'All twelve collected. The compass is yours.':holdings.has(i)?'In your binder · No. '+numberFor(i):'Free to collect. No wallet needed.';
       flip();
       makeSheet(front,reverse,i).then(url=>{
         if(serial!==drawing||!modal.open){URL.revokeObjectURL(url);return}
         const print=by('paperCard');
-        print.href=printUrl=url;print.download='RCNouns-Sauvi-'+pad(i)+'-fold.pdf';print.hidden=false
+        print.href=printUrl=url;print.download='RCNouns-Sauvi-'+numberFor(i)+'-fold.pdf';print.hidden=false
       }).catch(()=>{by('cardMsg').textContent='Print copy unavailable. You can still download both sides.'})
     }).catch(()=>{by('cardMsg').textContent='Card art unavailable. Close and try again.'})
   }
   function flip(){
-    const i=selected,item=book[i],side=back?'back':'front',canvas=back?reverse:front;
+    const i=selected,item=cardFor(i),side=back?'back':'front',canvas=back?reverse:front;
     const save=by('getCard');save.hidden=true;
     by('flipCard').textContent=back?'See front':'Flip card';
     paper.setAttribute('aria-label',item.label+'. '+(back?item.story+' '+item.prompt:'Collector card artwork'));
@@ -195,7 +251,7 @@
       if(!blob||!modal.open||canvas!==(back?reverse:front))return;
       if(downloadUrl)URL.revokeObjectURL(downloadUrl);
       save.href=downloadUrl=URL.createObjectURL(blob);
-      save.download='RCNouns-Sauvi-'+pad(i)+'-'+side+'.png';
+      save.download='RCNouns-Sauvi-'+numberFor(i)+'-'+side+'.png';
       save.textContent='Save '+side;save.hidden=false
     },'image/png')
   }
@@ -211,14 +267,14 @@
       by('binder').scrollIntoView({block:'start'})
     }else{
       // Collecting replaces the pocket that opened the dialog.
-      const target=fromShelf?by('openCard'):by('pockets').querySelector('button[data-index="'+selected+'"]');
-      requestAnimationFrame(()=>{if(!modal.open)(target||by('binderTitle')).focus({preventScroll:true})})
+      const target=selected===bonus?by('bonusPocket'):fromShelf?by('openCard'):by('pockets').querySelector('button[data-index="'+selected+'"]');
+      requestAnimationFrame(()=>{if(!modal.open&&(document.activeElement===document.body||modal.contains(document.activeElement)))(target||by('binderTitle')).focus({preventScroll:true})})
     }
   };
   function paintCard(active,item,img,back){
     const sheet=document.createElement('canvas');sheet.width=900;sheet.height=1260;
     const ctx=sheet.getContext('2d');
-    const gold='#ffda81',cream='#fff0d5',ink='#190f2c',orange='#ff7935';
+    const gold=active===bonus?'#efd1ff':'#ffda81',cream='#fff0d5',ink='#190f2c',orange=active===bonus?'#c99aff':'#ff7935';
     const rect=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};
     function type(text,x,y,font,color){
       ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,x,y,770)
@@ -237,18 +293,28 @@
     }
     rect(52,52,796,72,back?ink:gold);
     type('RCNouns     ✦     PORTLAND, OR',78,100,'700 30px Body',back?cream:ink);
-    type('NO. '+pad(active),700,100,'700 31px Body',back?gold:ink);
+    type('NO. '+numberFor(active),700,100,'700 31px Body',back?gold:ink);
     if(!back){
       type('SAUVI’S',62,261,'italic 700 148px Display',orange);
       type('NOGGLE ADVENTURE',62,364,'700 103px Display',cream);
       rect(59,415,782,453,gold);
-      if(active){
+      if(active===bonus){
+        ctx.drawImage(img,66,422,768,439);
+        ctx.fillStyle='#18083988';ctx.fillRect(66,422,768,439);
+        // Use the same five face layers as the clock, without the hands.
+        const layers=[...document.querySelectorAll('.nexusLens canvas')].slice(0,5);
+        layers.forEach((layer,n)=>{
+          ctx.save();ctx.translate(450,642);ctx.rotate([0,0,0,.23,-.14][n]);
+          ctx.drawImage(layer,-212,-212,424,424);ctx.restore()
+        });
+        if(layers.length<5)type('✦',372,712,'bold 206px serif',gold);
+      }else if(active){
         rect(66,422,768,439,item.portrait?'#271b43':'#ead9ff');
         const [x,y,w,h]=item.crop,scale=Math.min(695/w,396/h);
         ctx.drawImage(img,x,y,w,h,450-w*scale/2,642-h*scale/2,w*scale,h*scale);
       }else ctx.drawImage(img,66,422,768,439);
       type(item.label.toUpperCase(),60,1005,'italic 700 128px Display',gold);
-      type(item.portrait?'SAUVI   ·   PORTLAND, OR':active?'NOGGLES BY GIDDY':'HALL OF FAME   ·   AFTER HOURS',64,1078,'700 37px Body',cream)
+      type(active===bonus?'SECRET EDITION   ·   SET COMPLETE':item.portrait?'SAUVI   ·   PORTLAND, OR':active?'NOGGLES BY GIDDY':'HALL OF FAME   ·   AFTER HOURS',64,1078,'700 37px Body',cream)
     }else{
       type('FIELD NOTES',80,260,'italic 700 114px Display',ink);
       const end=block(item.story,362,'400 42px Body',ink);
@@ -270,7 +336,7 @@
     const [frontImage,backImage]=await Promise.all([jpeg(a),jpeg(b)]);
     const pageArt=[
       '0.12 0.05 0.19 rg 0.12 0.05 0.19 RG',
-      'BT /Bold 13 Tf 126 676 Td (RCNouns     *     PORTLAND, OR                                    NO. '+pad(i)+') Tj ET',
+      'BT /Bold 13 Tf 126 676 Td (RCNouns     *     PORTLAND, OR                                    NO. '+numberFor(i)+') Tj ET',
       "BT /Bold 25 Tf 126 635 Td (Sauvi's Noggle Adventure) Tj ET",
       '0.96 0.34 0.08 rg 126 615 360 4 re f',
       'q 180 0 0 252 126 300 cm /Front Do Q',
