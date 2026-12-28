@@ -30,10 +30,10 @@
 <script defer src="nexus.js?v=2"></script>
 <link rel="stylesheet" href="launch.css">
 <link rel="stylesheet" href="community.css?v=4">
-<link rel="stylesheet" href="nexus-clock.css">
+<link rel="stylesheet" href="nexus-clock.css?v=2">
 <script defer src="issues.js"></script>
-<script defer src="nexus-clock.js?v=2"></script>
-<script defer src="clock3d.js"></script>
+<script defer src="nexus-clock.js?v=3"></script>
+<script defer src="clock3d.js?v=2"></script>
 <style>
 .adventure .sauviLine{color:#ffda9c;font-size:clamp(1.24rem,1.65vw,1.62rem);font-weight:700;line-height:1.25}
 .adventure .episodeWords i,.sauviHome strong{color:#ffda9c}
@@ -76,7 +76,7 @@
 <div id="studioSky" aria-hidden="true"><canvas class="twinkles"></canvas></div>
 
 <main id="main" class="adventure wrap">
-<div class="feature-head"><div class="eyebrow"><span>An <span class="brandName">RCNouns</span> original</span></div><a href="#nexus" class="issueJump">Next episode ↓</a><h1><em>Sauvi’s</em> Noggle Adventure</h1></div>
+<div class="feature-head"><div class="eyebrow"><span>An <span class="brandName">RCNouns</span> original</span></div><a href="#nexus" class="issueJump">Nexus Clock ↓</a><h1><em>Sauvi’s</em> Noggle Adventure</h1></div>
 <section class="episode" aria-labelledby="episodeTitle">
 <div class="episodeScreen"><video controls class="storyvideo" id="afterHours" preload="metadata" playsinline poster="hall-still.webp" src="hall-of-fame.mp4" aria-label="Sauvi, Hall of Fame — After Hours"></video></div>
 <div class="episodeWords"><div class="eyebrow">Latest trailer &nbsp;·&nbsp; 01:18</div><h2 id="episodeTitle">Hall of Fame<br><em>After Hours</em></h2>
@@ -89,7 +89,7 @@
   <a class="textlink supportJump" href="#next">Support the series</a></div></section>
 <section id="nexus" class="nexusPanel" aria-labelledby="clockTitle">
   <div class="dial">
-    <canvas id="orrery" width="960" height="890" aria-hidden="true"></canvas>
+    <div class="nexusLens" aria-hidden="true"><canvas id="orrery" width="882" height="882"></canvas></div>
     <div class="dialCaption"><span id="portlandTime">Portland, Oregon</span><button id="stopRings" type="button" hidden>Pause motion</button></div>
   </div>
   <div class="issueDate">
@@ -102,7 +102,7 @@
     <p class="timing" id="rhythm"></p>
     <div class="clockLinks">
       <a class="button orange" id="saveDate" hidden>Save the date</a>
-      <a class="textlink" href="#extras">Open your extra ↓</a>
+      <a class="textlink" href="#extras">Collect the card ↓</a>
     </div>
     <a class="textlink" id="latestFilm" hidden>Watch the new episode →</a>
   </div>
@@ -117,8 +117,26 @@
     <h2 id="shelfTitle">The first <em>clue.</em></h2>
     <p id="miniStory">Sauvi leans in. The roses on the frames are perfectly still. In the reflection, one of them is blooming.</p>
     <p id="challenge">Draw what you think Sauvi sees through the RoseVines. What can he do now that he couldn’t do a moment ago?</p>
-    <button class="button orange" id="openCard" hidden>Unwrap the collector card</button>
-    <div id="pastIssues" hidden><label for="issueSelect">Browse the collection</label><select id="issueSelect"></select></div>
+    <div class="issueActions"><button class="button orange" id="openCard" hidden>Unwrap the collector card</button>
+    <a class="textlink" id="jumpBinder" href="#binder" hidden>My card binder ↓</a></div>
+    <div id="pastIssues" hidden><label for="issueSelect">Read a past issue</label><select id="issueSelect"></select></div>
+  </div>
+</section>
+<section id="binder" aria-labelledby="binderTitle" hidden>
+  <div class="binderHeading">
+    <div><div class="eyebrow">Sauvi’s Noggle Adventure &nbsp; ✦ &nbsp; 2027</div>
+    <h2 id="binderTitle" tabindex="-1">My card <em>binder</em></h2></div>
+    <div class="binderCount"><strong id="cardCount" role="status"></strong><div aria-hidden="true" id="progressMarks"></div></div>
+  </div>
+  <p id="binderIntro">Each issue comes with a free card. Open one to add it to your binder or print a copy to fold and keep. No account or wallet needed.</p>
+  <div class="casebook">
+    <div id="pockets"></div>
+    <div class="spine" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="binderFooter">
+    <div class="turnPage"><button type="button" aria-label="Previous binder page" id="prevPage">←</button>
+    <span id="pageNum" aria-live="polite"></span><button type="button" aria-label="Next binder page" id="nextPage">→</button></div>
+    <p id="binderNote">Saved in this browser only. Download your cards to keep them if you clear site data or change devices.</p>
   </div>
 </section>
 <dialog id="cardEnvelope" aria-labelledby="envelopeTitle">
@@ -126,7 +144,8 @@
   <h3 id="envelopeTitle">Your collector card</h3>
   <canvas width="900" height="1260" id="collectible" role="img" aria-label="Collector card"></canvas>
   <p id="cardMsg" role="status">Free to collect. No wallet needed.</p>
-  <div class="cardActions"><button id="flipCard" type="button" class="textlink">Flip card</button><a class="button orange" id="getCard" hidden>Save front</a></div>
+  <button class="button orange" type="button" id="addCard" hidden>Add to my binder</button>
+  <div class="cardActions"><button id="flipCard" type="button" class="textlink">Flip card</button><a class="textlink" id="getCard" hidden>Save front</a><a class="textlink" id="paperCard" hidden>Print &amp; fold PDF</a></div>
 </dialog>
 <section id="next" class="nextChapter" aria-labelledby="chapter">
 <div class="eyebrow">The next chapter</div>

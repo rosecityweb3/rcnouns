@@ -1,148 +1,185 @@
-/* The Nexus. Perspective-projected solid annuli, satellite paths and a Portland dial.
-   A short focal length makes the closer arcs cross in front of the dial. */
+// Sauvi's Nexus Overdrive • five concentric paths, eight sigils and four outer inscriptions.
+// Coordinates are traced in the 1080-square film plane. Symbol angles come from
+// the front view at 9.86 s, with the upper two read from the earlier orbit.
 (() => {
   'use strict';
-  const canvas = document.getElementById('orrery');
-  if (!canvas || !canvas.getContext('2d')) return;
-  const ctx = canvas.getContext('2d'), TAU = Math.PI * 2;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const pause = document.getElementById('stopRings');
-  const here = new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'numeric',minute:'numeric',second:'numeric'});
-  const gold = new Image();
-  gold.src = '10-RoseVine-Frames-Gold.png';
-  const cos = Math.cos, sin = Math.sin;
-  let visible=false, paused=reduce.matches, raf=0, phase=0, prev=0, tilt=0, aim=0, cachedTime=0;
-  function line(x,y,u,v,c,w){
-    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke();
+  const stage=document.querySelector('.nexusLens'), face=document.getElementById('orrery');
+  if(!stage || !face || !face.getContext('2d'))return;
+  const pause=document.getElementById('stopRings'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const pacific=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const tau=2*Math.PI, side=882, layers=[];
+  const sky=layer(0,face), rings=layer(6),script=layer(11),glyphs=layer(14),star=layer(18),hands=layer(23),comet=layer(25);
+  let width=0,ratio=1,animation=0,time=0,last=0,visible=false,paused=reduce.matches;
+  let targetX=0,targetY=0,mx=0,my=0,stamp=-1,minutes=0,seconds=0;
+
+  function layer(z,canvas=document.createElement('canvas')){
+    canvas.style.transform='translateZ('+z+'px)';
+    if(!canvas.parentNode)stage.append(canvas);
+    const c=canvas.getContext('2d');
+    layers.push(c);
+    return c
   }
-  function disc(x,y,r,fill,stroke,width=1){
-    ctx.beginPath();ctx.arc(x,y,r,0,TAU);
-    if(fill){ctx.fillStyle=fill;ctx.fill()}
-    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+  function dot(c,x,y,r,color){
+    c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
   }
-  function light(x,y,r,col){
-    const g=ctx.createRadialGradient(x,y,0,x,y,r);
-    g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');disc(x,y,r,g)
+  function light(c,x,y,r,hue){
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,hue);g.addColorStop(1,hue.slice(0,7)+'00');dot(c,x,y,r,g)
   }
-  function jewel(x,y,r,violet){
-    const g=ctx.createRadialGradient(x-r*.36,y-r*.44,.1,x,y,r);
-    g.addColorStop(0,'#ffffff');g.addColorStop(.21,violet?'#fceaff':'#fff5a8');
-    g.addColorStop(.55,violet?'#9266f9':'#fc9c30');g.addColorStop(.88,violet?'#320e69':'#8e2911');
-    g.addColorStop(1,violet?'#c69aff':'#ffe395');disc(x,y,r,g)
-  }
-  function burst(x,y,r,shade){
-    light(x,y,r*1.6,shade+'88');ctx.beginPath();
-    for(let i=0;i<8;i++){const n=i%2?r*.14:r;ctx.lineTo(x+cos(i*TAU/8)*n,y+sin(i*TAU/8)*n)}
-    ctx.closePath();ctx.fillStyle='#fffbea';ctx.fill();
-  }
-  const foil=ctx.createLinearGradient(-170,-110,150,140);
-  ['#7b391c','#ffb54f','#fff6bb','#9a461e','#ffda80','#fa9733','#763019','#fff2a9','#ffb058'].forEach((c,i)=>foil.addColorStop(i/8,c));
-  // Solid, closed rings in world space. Rotate in x and z, project and sort near/far faces.
-  function orbit(r,rx,rz,thick,purple,angle){
-    const cx=cos(rx),sx=sin(rx),cz=cos(rz),sz=sin(rz);
-    function point(a,radius,h){
-      const x=cos(a)*radius, y=sin(a)*radius*cx-h*sx, z=sin(a)*radius*sx+h*cx;
-      const k=830/(830-z);
-      return [(x*cz-y*sz)*k,(x*sz+y*cz)*k,z,k]
+  const arc=r=>{const p=new Path2D();p.arc(0,0,r,0,tau);return p};
+  // Bake the violet light into transparent layers once. Movement uses perspective
+  // transforms, so even on mobile there is no per-frame blur or video decoding.
+  function neon(c,shape,stroke=0,core='#f8deff',blur=1){
+    c.save();c.lineWidth=stroke||1;c.lineCap='round';c.lineJoin='round';
+    c.strokeStyle=c.fillStyle=core;
+    for(const [size,color] of [[49,'#9020ff'],[23,'#a527ff'],[9,'#d980ff']]){
+      c.shadowBlur=size*ratio*blur;c.shadowColor=color;
+      if(stroke)c.stroke(shape);else c.fill(shape)
     }
-    const front=[],back=[];
-    const n=120;
-    function section(a){return [point(a,r,thick*.52),point(a,r-thick,thick*.52),point(a,r-thick,-thick*.52),point(a,r,-thick*.52)]}
-    let start=section(0);
-    for(let i=1;i<=n;i++){
-      const a=i*TAU/n,end=section(a),z=(start[0][2]+end[0][2])/2;
-      const faces=z>0?front:back, shine=(1+cos(4*a+rz+phase*.42))*.5;
-      for(let j=0;j<4;j++){
-        const k=(j+1)%4,A=start[j],B=end[j],C=end[k],D=start[k];
-        if((B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0])<0)continue;
-        let l=(j===0?49:21)+shine*34+(z>0?8:-8);
-        faces.push({z,p:[A,B,C,D],color:'hsl('+(purple?268:28+shine*15)+' 88% '+Math.round(l)+'%)'});
-      }
-      start=end
-    }
-    const moon=point(angle,r-thick/2,1);
-    (moon[2]>0?front:back).push({z:moon[2]+5,moon,purple});
-    return {front,back}
+    c.restore()
   }
-  function render(faces){
-    faces.sort((a,b)=>a.z-b.z);
-    for(const face of faces){
-      if(face.moon){
-        const [x,y,,k]=face.moon;
-        light(x,y,28*k,face.purple?'#ba73ff99':'#ff9d3f99');jewel(x,y,7.8*k,face.purple);continue
-      }
-      ctx.beginPath();for(const pt of face.p)ctx.lineTo(pt[0],pt[1]);ctx.closePath();
-      ctx.fillStyle=ctx.strokeStyle=face.color;ctx.lineWidth=.64;ctx.fill();ctx.stroke();
+  function skyField(){
+    let seed=1911;
+    function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+    light(sky,0,0,435,'#6810aa9e');light(sky,0,0,335,'#15062be0');
+    for(let i=0;i<1210;i++){
+      const t=rand()*tau,r=414*Math.sqrt(rand()),x=Math.cos(t)*r,y=Math.sin(t)*r;
+      const size=.35+Math.pow(rand(),7)*1.95;
+      if(size>1.78)light(sky,x,y,size*6,'#c676ff7c');
+      dot(sky,x,y,size,i%4?'#e9dcffaa':'#ffffffef')
     }
   }
-  function dial(ms){
-    const [hr,m,s]=here.formatToParts(ms).filter(p=>p.type!=='literal').map(p=>Number(p.value));
-    const sec=s+(ms%1000)/1000,minute=m+sec/60,hour=hr+minute/60;
-    disc(0,5,182,'#301638','#905534',2);disc(0,0,182,foil);
-    disc(0,0,175,'#271537','#fff2bf',1.4);
-    const pane=ctx.createRadialGradient(-30,-70,5,0,0,173);
-    pane.addColorStop(0,'#702e9e');pane.addColorStop(.48,'#27154d');pane.addColorStop(.85,'#0d0722');pane.addColorStop(1,'#281936');
-    disc(0,0,169,pane,foil,3);
-    for(let i=0;i<100;i++){
-      const r=133*Math.sqrt((i*47%109)/109),a=i*2.4;
-      disc(r*cos(a),r*sin(a),i%9===0?1.22:.67,'#eee4ffbf')
+  function tracks(){
+    for(const [radius,line] of [[308,7.5],[267,1.9],[216,4.4],[161,1.9],[104,1.4]]){
+      neon(rings,arc(radius),line,line>3?'#f5d6ff':'#daa9ff',line>3?1:.62)
     }
+    // The small inner index belongs to the clock. The floating numerals
+    // are the original Nexus insignia and do not mark the hours.
+    const ticks=new Path2D();
     for(let i=0;i<60;i++){
-      const a=i*TAU/60,r=i%5===0?146:155;
-      line(cos(a)*r,sin(a)*r,162*cos(a),162*sin(a),i%5===0?'#ffdd97':'#c999ee',i%5===0?3.5:1.6);
+      const angle=tau*i/60,x=Math.sin(angle),y=-Math.cos(angle);
+      if(i%5===0){
+        const mark=new Path2D('M0 -209 L4 -197 L0 -186 L-4 -197Z');
+        rings.save();rings.rotate(angle);neon(rings,mark,0,'#ffdea3',.37);rings.restore()
+      }else{
+        ticks.moveTo(201*x,201*y);ticks.lineTo(206*x,206*y)
+      }
     }
-    disc(0,0,138,null,'#cda1ff80',1);
-    ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#ffe6ae';ctx.font='bold 21px Body, sans-serif';
-    for(let i=1;i<=12;i++){
-      const a=i*TAU/12;
-      ctx.fillText(i,121*sin(a),-121*cos(a))
+    neon(rings,ticks,1.7,'#ead4ff',.2)
+  }
+  function inscriptions(){
+    // Roman labels and the compound glyphs sit on separate planes.
+    script.save();
+    script.textAlign='center';script.textBaseline='middle';
+    script.fillStyle='#f6d6ff';script.font='bold 74px Georgia, "Times New Roman", serif';
+    script.rotate(-.442);
+    for(const [s,x,y] of [['II',0,-351],['IV',355,0],['VII',0,353],['XI',-360,0]]){
+      for(const size of [39,20,7]){
+        script.shadowColor=size>10?'#ab32ff':'#ebadff';script.shadowBlur=ratio*size;
+        script.fillText(s,x,y,119)
+      }
     }
-    light(0,0,104,'#b264ff66');
+    script.restore();
+    const symbols=[
+      ['M352 315L389 329L399 340M358 327L349 313L364 308M371 338L394 295M379 299L395 294L400 307M361 350L382 336L372 355M387 327L410 343M393 320L414 332M402 338L414 320M381 324L417 324',5.3],
+      ['M588 318L626 279M609 298L639 298M601 306L620 324',7.1],
+      ['M709 411C749 400 766 443 737 464M752 424L771 416',5.2],
+      ['M734 593L792 612L773 632L759 602M759 602L728 619',7.9],
+      ['M623 734C655 719 665 744 638 757C607 769 600 745 623 734ZM639 757C669 744 673 773 651 782C625 794 613 770 639 757Z',6.3],
+      ['M446 756L427 808L408 784M437 782L416 765',7.8],
+      ['M250 675L311 647M252 653L273 666L266 687M254 663L275 665',8],
+      ['M237 454L294 471M254 459L273 442L276 464',6.3]
+    ];
+    glyphs.save();glyphs.translate(-509,-543);
+    for(const [path,sw] of symbols)neon(glyphs,new Path2D(path),sw,'#f6d8ff',.72);
+    glyphs.restore()
+  }
+  function compassRose(){
+    // Long points and interleaved short points surround the open hub.
     for(let i=0;i<8;i++){
-      ctx.save();ctx.rotate(i*TAU/8+phase*.04);
-      ctx.beginPath();ctx.ellipse(0,-47,18,48,0,0,TAU);ctx.strokeStyle='#ebbbff4a';ctx.lineWidth=1;ctx.stroke();ctx.restore()
+      const r=i%2?122:201;
+      star.save();star.rotate(i*tau/8);
+      const blade=new Path2D('M-23 -54 L0 -'+r+' L23 -54 L0 -27 Z');
+      neon(star,blade,0,'#efd5ff',.82);
+      const facet=new Path2D('M0 -27 L0 -'+r+' L23 -54 Z');
+      const g=star.createLinearGradient(0,-r,0,-29);
+      g.addColorStop(0,'#f8dbff');g.addColorStop(.7,'#b965fb');g.addColorStop(1,'#7614ca');
+      star.fillStyle=g;star.fill(facet);star.restore()
     }
-    if(gold.complete && gold.naturalWidth)ctx.drawImage(gold,502,450,975,634,-54,-84,108,70);
-    ctx.fillStyle='#ffe3b1';ctx.font='bold 11px Body,sans-serif';ctx.fillText('P  D  X',0,60);
-    function hand(a,w,len,col){
-      ctx.save();ctx.rotate(a*TAU);ctx.beginPath();ctx.moveTo(0,-len);
-      ctx.lineTo(w,-len*.69);ctx.lineTo(w*.47,12);ctx.lineTo(-w*.47,12);ctx.lineTo(-w,-len*.69);
-      ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#401834';ctx.lineWidth=1;ctx.stroke();ctx.restore()
+    light(star,0,0,63,'#fff4ff');neon(star,arc(30),3,'#ffffff')
+  }
+  function clock(ms){
+    const now=Math.floor(ms/1000);
+    if(now===stamp)return;
+    stamp=now;
+    const [h,m,s]=pacific.formatToParts(ms).filter(p=>p.type!=='literal').map(p=>Number(p.value));
+    seconds=s;
+    if(minutes===h*60+m)return;
+    minutes=h*60+m;
+    hands.clearRect(-441,-441,882,882);
+    function needle(turn,len,wide){
+      hands.save();hands.rotate(tau*turn);
+      const p=new Path2D('M0 -'+len+' L'+wide+' -'+(len-32)+' L5 18 L0 34 L-5 18 L-'+wide+' -'+(len-32)+'Z');
+      hands.strokeStyle='#2c0d3a';hands.lineWidth=5;hands.stroke(p);
+      hands.fillStyle='#ff913c';hands.fill(p);
+      hands.fillStyle='#fff0ba';hands.fill(new Path2D('M0 -'+len+' L0 34 L-5 18 L-'+wide+' -'+(len-32)+'Z'));
+      hands.restore()
     }
-    hand(hour/12,7.2,87,foil);hand(minute/60,5.3,115,'#fff1ca');
-    ctx.save();ctx.rotate(sec*TAU/60);line(0,26,0,-157,'#ff7544',2.4);jewel(0,-147,5,false);ctx.restore();
-    jewel(0,0,11,false);
+    needle(minutes/720,119,12);needle(m/60,182,9);
+    dot(hands,0,0,19,'#210a34');dot(hands,0,0,15,'#ffad4d');
+    dot(hands,0,0,10,'#bc4e17');dot(hands,-3,-4,6,'#fff5bc')
   }
-  function draw(now){
-    const s=canvas.width/600;
-    ctx.setTransform(s,0,0,s,300*s,278*s);ctx.clearRect(-300,-278,600,556);
-    light(0,0,274,'#8a40edbb');
-    const r1=orbit(241,.85+sin(phase*.22)*.12+tilt*.24,-.48+.10*sin(phase*.26),5,false,phase*.44);
-    const r2=orbit(227,1.02+.10*cos(phase*.24),.59+tilt*.45+.1*cos(phase*.29),4,true,Math.PI-phase*.35);
-    const r3=orbit(204,.27+tilt*.18,phase*.1,3,false,-phase*.21-1.4);
-    render([...r1.back,...r2.back,...r3.back]);dial(now);render([...r1.front,...r2.front,...r3.front]);
-    for(const [x,y,r] of [[-195,-136,12],[186,-153,9],[228,75,6],[-112,193,6],[120,166,7]])burst(x,y,r*(.9+.28*sin(phase*1.8+x)),'#ffe9b8')
+  function spark(){
+    for(let i=28;i>0;i--){
+      const a=-i*.013;
+      dot(comet,216*Math.sin(a),-216*Math.cos(a),.7+4.1*(28-i)/28,'#ffc368bb')
+    }
+    light(comet,0,-216,39,'#ff7023');light(comet,0,-216,22,'#ffea7b');
+    dot(comet,0,-216,6,'#ffffef')
   }
-  function run(t){
-    if(!visible || document.hidden || paused)return;
-    if(t-prev>=40){phase+=Math.min(80,t-prev)/1000;prev=t;tilt+=(aim-tilt)*.09;draw(Date.now())}
-    raf=requestAnimationFrame(run)
+  function paint(ms){
+    clock(ms);
+    const t=time;
+    mx+=(targetX-mx)*.1;my+=(targetY-my)*.1;
+    stage.style.transform='rotateX('+(4*Math.sin(t*.3)+my*12)+'deg) rotateY('+(3.5*Math.sin(t*.24)+mx*14)+'deg)';
+    const spin=(layer,z,angle)=>{layer.canvas.style.transform='translateZ('+z+'px) rotate('+angle+'rad)'};
+    spin(script,11,.13*Math.sin(t*.26));
+    spin(glyphs,14,-t*.077);
+    spin(star,18,-.14+t*.044);
+    spin(comet,25,tau*(seconds+ms%1000/1000)/60);
+    star.canvas.style.opacity=.93+.07*Math.sin(t*1.8)
+  }
+  function frame(t){
+    if(!visible||paused||document.hidden)return;
+    if(t-last>=32){time+=Math.min(80,t-last)/1000;last=t;paint(Date.now())}
+    animation=requestAnimationFrame(frame)
   }
   function refresh(){
-    cancelAnimationFrame(raf);prev=performance.now();
+    cancelAnimationFrame(animation);last=performance.now();
     pause.textContent=paused?'Start motion':'Pause motion';
-    pause.setAttribute('aria-pressed',String(paused));
-    if(visible && !document.hidden){cachedTime=Date.now();draw(cachedTime);if(!paused)raf=requestAnimationFrame(run)}
+    if(!visible||document.hidden)return;
+    paint(Date.now());
+    if(!paused)animation=requestAnimationFrame(frame)
   }
-  function size(){canvas.width=Math.max(360,Math.min(1220,Math.ceil(canvas.clientWidth*Math.min(devicePixelRatio||1,2))));canvas.height=Math.round(canvas.width*556/600);refresh()}
+  function resize(){
+    const w=Math.min(1350,Math.round(stage.clientWidth*Math.min(2.5,Math.max(1.7,devicePixelRatio))));
+    if(!w||w===width)return;
+    width=w;ratio=width/side;
+    for(const c of layers){
+      c.canvas.width=width;c.canvas.height=width;c.setTransform(ratio,0,0,ratio,w/2,w/2)
+    }
+    minutes=-1;stamp=-1;skyField();tracks();inscriptions();compassRose();spark();refresh()
+  }
   pause.hidden=false;pause.onclick=()=>{paused=!paused;refresh()};
-  canvas.onpointermove=e=>{if(!paused)aim=(e.clientX-canvas.getBoundingClientRect().left)/canvas.clientWidth-.5};
-  canvas.onpointerleave=()=>{aim=0};
-  reduce.addEventListener('change',()=>{paused=reduce.matches;refresh()});
-  gold.onload=refresh;
+  stage.parentElement.addEventListener('pointermove',e=>{
+    if(paused||e.pointerType!=='mouse')return;
+    const r=stage.parentElement.getBoundingClientRect();
+    targetX=(e.clientX-r.left)/r.width-.5;targetY=.5-(e.clientY-r.top)/r.height
+  });
+  stage.parentElement.addEventListener('pointerleave',()=>{targetX=targetY=0});
+  reduce.addEventListener('change',e=>{paused=e.matches;refresh()});
   document.addEventListener('visibilitychange',refresh);
-  // The dial still tells time once a minute in the reduced motion setting.
-  setInterval(()=>{if(visible&&paused&&!document.hidden&&Math.floor(cachedTime/60000)!==Math.floor(Date.now()/60000))refresh()},1000);
-  size();new ResizeObserver(size).observe(canvas);
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()}).observe(canvas)
+  setInterval(()=>{if(visible&&paused&&!document.hidden&&Math.floor(stamp/60)!==Math.floor(Date.now()/60000))refresh()},1000);
+  resize();new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()}).observe(stage)
 })();
