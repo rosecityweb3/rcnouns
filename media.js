@@ -174,7 +174,9 @@
   window.addEventListener('pageshow',e=>{if(e.persisted) start()});
   function scrollBand(stopped) {
     if(!roll)return;
-    const label=(stopped?'Start':'Pause')+' scrolling band';
+    const label=(stopped?'Play':'Pause')+' ribbon';
+    const caption=one('span',roll);
+    if(caption)caption.textContent=label;
     roll.closest('.parade').classList.toggle('stopped',stopped);
     roll.setAttribute('aria-label',label);
     roll.title=label;

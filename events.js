@@ -43,7 +43,7 @@
   const next=new Date((e.end||e.start)+'T12:00:00');next.setDate(next.getDate()+1);
   const dt=(s,t)=>';TZID=America/Los_Angeles:'+ymd(s)+'T'+t.replace(':','')+'00';
   const link=new URL(e.url,location.href);if(e.scope==='rc')link.href='https://rcnouns.com/contest.html';
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RC Nouns//Portland 2027//EN','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','END:DAYLIGHT','BEGIN:STANDARD','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','END:STANDARD','END:VTIMEZONE','BEGIN:VEVENT',
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RCNouns//Portland 2027//EN','BEGIN:VTIMEZONE','TZID:America/Los_Angeles','BEGIN:DAYLIGHT','DTSTART:20070311T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU','TZOFFSETFROM:-0800','TZOFFSETTO:-0700','END:DAYLIGHT','BEGIN:STANDARD','DTSTART:20071104T020000','RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU','TZOFFSETFROM:-0700','TZOFFSETTO:-0800','END:STANDARD','END:VTIMEZONE','BEGIN:VEVENT',
    'UID:'+ymd(e.start)+'-'+encodeURIComponent(e.title)+'@rcnouns.com','DTSTAMP:'+new Date().toISOString().replaceAll(/[-:]/g,'').slice(0,15)+'Z',
    'DTSTART'+(e.time?dt(e.start,e.time):';VALUE=DATE:'+ymd(e.start))];
   if(!e.time)lines.push('DTEND;VALUE=DATE:'+ymd(stamp(next)));else if(e.until)lines.push('DTEND'+dt(e.end||e.start,e.until));
@@ -54,13 +54,13 @@
  function card(e){
    const own=e.scope==='rc', row=el('article','eventCard'+(own?' local':'')), info=el('div','eventBody');
    const dates=when(e.start)+(e.end&&e.end!==e.start?' – '+when(e.end):'')+(e.time?' · '+wall(e.time)+(e.until?' – '+wall(e.until):''):'');
-   const top=el('div','eventTop');top.append(el('span','',own?'RC Nouns':'Citywide'),el('span','',dates));
+   const top=el('div','eventTop');top.append(el('span',own?'brandName':'',own?'RCNouns':'Citywide'),el('span','',dates));
    const link=el('a','',own?'How to enter':'Event details');link.href=e.url;if(!own){link.target='_blank';link.rel='noopener noreferrer'}
    const save=el('button','','+ Calendar');save.onclick=()=>calendarFile(e);save.setAttribute('aria-label','Save '+e.title+' as a calendar file');
    const act=el('div','eventActions');act.append(link,save);
    const meta=el('div','eventMeta');meta.append(el('span','',cats[e.tags[0]][0]),el('span','',e.place));
    info.append(top,el('h3','',e.title),meta,el('p','',e.body||'Check the organizer’s listing for program details and registration.'),act);
-   const side=el('div','eventVisual');side.append(portrait(e.cast),el('small','',window.rcCast[e.cast]?.by||'RC Nouns'));row.append(side,info);return row
+   const side=el('div','eventVisual');side.append(portrait(e.cast),el('small','',window.rcCast[e.cast]?.by||'RCNouns'));row.append(side,info);return row
  }
  function render(focus){
    const first=stamp(date(month,1)),last=stamp(date(month+1,0));
@@ -86,7 +86,7 @@
    $('reset').disabled=!day&&!filter&&scope==='all';
    const out=$('results');out.replaceChildren(...shown.map(card));
    if(!shown.length){
-    const msg=el('div','empty');msg.append(el('h3','','No listings yet'),el('p','',filter==='work'?'RC Nouns workshops begin in 2028. Look for Portland workshops in the citywide listings.':'Try another month or browse all categories.'));
+    const msg=el('div','empty');msg.append(el('h3','','No listings yet'),el('p','',filter==='work'?'RCNouns workshops begin in 2028. Look for Portland workshops in the citywide listings.':'Try another month or browse all categories.'));
     const next=pool.map(e=>e.start).sort().find(s=>s>(day||last))||pool.map(e=>e.start).sort()[0];
     const jump=el('button','',next?'Show '+when(next)+'':'See all January events');
     jump.onclick=()=>{if(!next){scope='all';filter=''}choose(next?Number(next.slice(5,7))-1:0)};msg.append(jump);out.append(msg)

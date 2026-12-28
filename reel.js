@@ -11,7 +11,7 @@ if(el('entryPrep')){
  if(!/^0x[a-f0-9]{64}$/i.test(proof)&&!/^https:\/\/[^\s]+$/i.test(proof)){
   status.textContent='Add a public https receipt link or a transaction hash starting with 0x.';fields[2].focus();return;
  }
- draft.value=['Flagship Noggles Art Contest','Title — '+title,'Artist — '+artist,'Mint proof — '+proof,el('permission').checked?'You may include my art, title and credit on the RC Nouns reel if approved.':'Please keep my entry off the public reel.'].join('\n');
+ draft.value=['Flagship Noggles Art Contest','Title — '+title,'Artist — '+artist,'Mint proof — '+proof,el('permission').checked?'You may include my art, title and credit on the RCNouns reel if approved.':'Please keep my entry off the public reel.'].join('\n');
  draft.hidden=false;
  try{await navigator.clipboard.writeText(draft.value);status.textContent='Copied! Open X, paste your DM and attach your artwork before sending.'}
  catch{draft.focus();draft.select();status.textContent='Copy the message below. Paste it into your DM and attach your artwork.'}

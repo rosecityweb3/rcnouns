@@ -22,7 +22,7 @@
     }
     const select=one('#pledge'), msg=one('#episodeNote'), feedback=one('#offerStatus');
     function draft(){
-      return 'Hi RC Nouns! I’d like to help with '+select.value+' for Sauvi’s Noggle Adventure. What would make the biggest difference for the next episode?';
+      return 'Hi RCNouns! I’d like to help with '+select.value+' for Sauvi’s Noggle Adventure. What would make the biggest difference for the next episode?';
     }
     let last=draft();
     msg.value=last;

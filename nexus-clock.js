@@ -21,7 +21,7 @@
     if(current){
       const utc=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
       const start=Date.parse(current.date);
-      const cal=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RC Nouns//Noggle Adventure//EN','BEGIN:VEVENT',
+      const cal=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RCNouns//Noggle Adventure//EN','BEGIN:VEVENT',
       'UID:sauvi-2027-'+pad(index+1)+'@rcnouns.com','DTSTAMP:'+utc(now),'DTSTART:'+utc(start),'DTEND:'+utc(start+1800000),
       'SUMMARY:Sauvi’s Noggle Adventure · Issue '+pad(index+1),'STATUS:CONFIRMED','DESCRIPTION:Issue day and collector card at RCNouns.com',
       'URL:https://rcnouns.com/adventure.html#nexus','END:VEVENT','END:VCALENDAR',''].join('\r\n');
@@ -105,7 +105,7 @@
         for(let n=0;n<660;n++)rect(38+n*283%823,38+n*n*19%1181,3,3,n%7?'#543b76':'#fbdaaa');
       }
       rect(52,52,796,72,back?ink:gold);
-      type('RC NOUNS     ✦     PORTLAND, OR',78,100,'700 30px Body',back?cream:ink);
+      type('RCNouns     ✦     PORTLAND, OR',78,100,'700 30px Body',back?cream:ink);
       type('NO. '+pad(active),700,100,'700 31px Body',back?gold:ink);
       if(!back){
         type('SAUVI’S',62,261,'italic 700 148px Display',orange);
@@ -126,7 +126,7 @@
         block(item.prompt,end+186,'700 39px Body',ink)
       }
       rect(57,1136,786,68,orange);
-      type('RCNOUNS.COM',82,1184,'700 36px Body',ink);
+      type('RCNouns.com',82,1184,'700 36px Body',ink);
       type('⌐◨-◨',670,1184,'700 43px sans-serif',ink);
       paper.toBlob(blob=>{
         if(!blob||id!==drawing)return;
